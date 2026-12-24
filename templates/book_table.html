@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ice Cream Delights | Book Table</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='Booktable.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="page-animate page-book-table">
+    <div class="floating-bg-icons">
+        <i class="fas fa-ice-cream" style="top: 8%; left: 4%; animation-duration: 6s; font-size: 3rem;"></i>
+        <i class="fas fa-ice-cream" style="top: 15%; left: 25%; animation-duration: 7s; font-size: 2.2rem;"></i>
+        <i class="fas fa-ice-cream" style="top: 25%; left: 70%; animation-duration: 8s; font-size: 2.8rem;"></i>
+        <i class="fas fa-ice-cream" style="top: 40%; left: 12%; animation-duration: 6.5s; font-size: 2.5rem;"></i>
+        <i class="fas fa-ice-cream" style="top: 60%; left: 85%; animation-duration: 7.5s; font-size: 3.2rem;"></i>
+        <i class="fas fa-ice-cream" style="bottom: 10%; left: 30%; animation-duration: 9s; font-size: 2.7rem;"></i>
+        <i class="fas fa-ice-cream" style="bottom: 20%; left: 60%; animation-duration: 8.5s; font-size: 2.4rem;"></i>
+        <i class="fas fa-utensils" style="top: 12%; right: 15%; animation-duration: 7.5s; font-size: 2rem;"></i>
+        <i class="fas fa-utensils" style="top: 50%; left: 45%; animation-duration: 8.5s; font-size: 2.2rem;"></i>
+        <i class="fas fa-heart" style="bottom: 15%; left: 8%; animation-duration: 6.5s; font-size: 2.2rem;"></i>
+        <i class="fas fa-heart" style="top: 30%; right: 8%; animation-duration: 7.2s; font-size: 2.5rem;"></i>
+        <i class="fas fa-cookie-bite" style="top: 75%; left: 20%; animation-duration: 8s; font-size: 2.6rem;"></i>
+        <i class="fas fa-cookie-bite" style="top: 20%; left: 45%; animation-duration: 6.8s; font-size: 2.3rem;"></i>
+        <i class="fas fa-mug-hot" style="bottom: 35%; right: 12%; animation-duration: 9s; font-size: 2.4rem;"></i>
+        <i class="fas fa-star" style="top: 45%; right: 30%; animation-duration: 6s; font-size: 2rem;"></i>
+        <i class="fas fa-candy-cane" style="bottom: 8%; right: 35%; animation-duration: 8.2s; font-size: 2.5rem;"></i>
+    </div>
+
+ <header class="header">
+        <div class="logo">
+           <h1 class="header__title"> 🍦Ice cream <span>Delights</span></h1>
+        </div>
+        
+        <nav>
+            <ul class="header__menus">
+                <li><a href="{{ url_for('index') }}">Home</a></li>
+                <li><a href="{{ url_for('menu') }}" >Menu</a></li>
+                <li><a href="{{ url_for('my_orders') }}">My Orders</a></li>
+                <li><a href="{{ url_for('book_table') }}"class="active">Book Table</a></li>
+                <li><a href="{{ url_for('contact') }}">Contact</a></li>
+                <li><a href="{{ url_for('about') }}">About Us</a></li>
+            </ul>
+        </nav>
+
+        <div class="auth-buttons">
+            <a href="{{ url_for('cart') }}" class="cart-link" style="color:#683300; margin-right:12px;"><i class="fas fa-shopping-cart"></i> Cart ({{ cart_count }}) ₹{{ cart_total }}</a>
+            {% if session.get('user') %}
+                <a href="{{ url_for('my_account') }}" style="color: #FFA955; font-weight: bold;"><i class="fas fa-user-circle"></i> {{ session.get('user') }}</a>
+            {% else %}
+                <a href="{{ url_for('login') }}" class="login-link">Login</a>
+                <a href="{{ url_for('register') }}" class="register-btn">Register</a>
+            {% endif %}
+        </div>
+    </header>
+
+<section class="section-menu" id="bookingPage">
+    <h2 class="section-title" style="text-align: center; margin: 20px 0; color: #683300;">Book a Table</h2>
+
+    <div class="book-box" style="max-width:400px; margin:auto; background:white; padding:30px; border-radius:10px; box-shadow:0 10px 20px rgba(0,0,0,0.1);">
+        
+        <div style="background: #ebf5fb; padding: 12px; border-radius: 8px; margin-bottom: 20px; text-align: center; border: 1px solid #aed6f1;">
+           <p style="font-size: 1rem; color: #2c3e50; font-weight: bold; margin: 0;">
+                📊 Live Status: <span style="color: #27ae60;">{{ available_count }} tables available</span> (Total: {{ total_tables }})
+            </p>
+        </div>
+
+        <form id="bookingForm" action="{{ url_for('book_table') }}" method="POST">
+            <div style="margin-bottom: 15px;">
+                <label>Your Name:</label>
+                <input type="text" name="name" id="name" placeholder="Enter Full Name" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px;">
+            </div>
+
+           <div style="margin-bottom: 15px;">
+    <label>Mobile Number:</label>
+    <input type="tel" name="mobile" id="mobile" placeholder="Enter 10-digit Mobile No" pattern="[0-9]{10}" maxlength="10" title="કૃપા કરીને માત્ર 10 આંકડાનો મોબાઈલ નંબર જ દાખલ કરો" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px;">
+</div>
+
+            <div style="margin-bottom: 15px;">
+                <label>Date & Time:</label>
+                <div style="display: flex; gap: 10px;">
+                    <input type="date" name="date" id="date" required style="width: 50%; padding: 10px; border: 1px solid #ccc; border-radius: 5px;">
+                    <input type="time" name="time" id="time" required style="width: 50%; padding: 10px; border: 1px solid #ccc; border-radius: 5px;">
+                </div>
+            </div>
+            
+            <div style="margin-bottom: 15px;">
+                <label>Select Table:</label>
+                <select name="table_no" id="tableNo" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px;">
+                    <option value="">-- Choose Table --</option>
+                    
+                    <option value="1" {% if "1" in booked_tables %} disabled style="color:red;" {% endif %}>Table 1 (2 Persons) {% if "1" in booked_tables %} [બુક છે!] {% endif %}</option>
+                    <option value="2" {% if "2" in booked_tables %} disabled style="color:red;" {% endif %}>Table 2 (4 Persons) {% if "2" in booked_tables %} [બુક છે!] {% endif %}</option>
+                    <option value="3" {% if "3" in booked_tables %} disabled style="color:red;" {% endif %}>Table 3 (6 Persons) {% if "3" in booked_tables %} [બુક છે!] {% endif %}</option>
+                    <option value="4" {% if "4" in booked_tables %} disabled style="color:red;" {% endif %}>Table 4 (8 Persons) {% if "4" in booked_tables %} [બુક છે!] {% endif %}</option>
+                    <option value="5" {% if "5" in booked_tables %} disabled style="color:red;" {% endif %}>Table 5 (10 Persons) {% if "5" in booked_tables %} [બુક છે!] {% endif %}</option>
+                    <option value="6" {% if "6" in booked_tables %} disabled style="color:red;" {% endif %}>Table 6 (12 Persons) {% if "6" in booked_tables %} [બુક છે!] {% endif %}</option>
+                    <option value="7" {% if "7" in booked_tables %} disabled style="color:red;" {% endif %}>Table 7 (14 Persons) - Family {% if "7" in booked_tables %} [બુક છે!] {% endif %}</option>
+                    <option value="8" {% if "8" in booked_tables %} disabled style="color:red;" {% endif %}>Table 8 (18 Persons) - Family {% if "8" in booked_tables %} [બુક છે!] {% endif %}</option>
+                    <option value="9" {% if "9" in booked_tables %} disabled style="color:red;" {% endif %}>Table 9 (20 Persons) - Family {% if "9" in booked_tables %} [બુક છે!] {% endif %}</option>
+                    <option value="10" {% if "10" in booked_tables %} disabled style="color:red;" {% endif %}>Table 10 (22 Persons) - Family {% if "10" in booked_tables %} [બુક છે!] {% endif %}</option>
+                    
+                </select>
+            </div>
+
+            <button type="button" onclick="confirmBookingLocal()" style="width: 100%; background:#683300; color:white; border:none; padding:12px; border-radius:5px; cursor:pointer; font-weight: bold; font-size: 1rem;">
+                Check Details <i class="fas fa-arrow-right"></i>
+            </button>
+        </form>
+    </div>
+</section>
+
+<section id="successPage" style="display: none; text-align: center; padding: 50px;">
+    <div style="max-width: 500px; margin: auto; background: #fff; padding: 40px; border-radius: 15px; box-shadow: 0 15px 30px rgba(0,0,0,0.1); border-top: 5px solid green;">
+        <i class="fas fa-check-circle" style="font-size: 4rem; color: green; margin-bottom: 20px;"></i>
+        <h1 style="color:#333;">Confirm Your Booking</h1>
+        <p style="color: #666; margin-bottom: 20px;">કૃપા કરીને તમારી વિગતો ચકાસી લો:</p>
+        
+        <div style="text-align: left; background:#f9f9f9; padding:20px; border-radius:10px; border:1px dashed #ddd; line-height: 2;">
+            <p><strong><i class="fas fa-user"></i> Name:</strong> <span id="sName"></span></p>
+            <p><strong><i class="fas fa-phone"></i> Mobile:</strong> <span id="sMobile"></span></p>
+            <p><strong><i class="fas fa-calendar-alt"></i> Date:</strong> <span id="sDate"></span> | <span id="sTime"></span></p>
+            <p><strong><i class="fas fa-chair"></i> Table No:</strong> <span id="sTable"></span></p>
+        </div>
+        
+        <div style="margin-top: 30px; display: flex; gap: 15px;">
+            <button onclick="submitToFlask()" style="flex: 2; background:green; color:white; padding:12px; border:none; border-radius:5px; cursor:pointer; font-weight: bold;">
+                <i class="fas fa-save"></i> Confirm & Save
+            </button>
+            <button onclick="location.reload()" style="flex: 1; background:#e74c3c; color:white; padding:12px; border:none; border-radius:5px; cursor:pointer; font-weight: bold;">
+                Cancel
+            </button>
+        </div>
+    </div>
+</section>
+
+<script>
+function confirmBookingLocal() {
+    const name = document.getElementById("name").value;
+    const mobile = document.getElementById("mobile").value;
+    const table = document.getElementById("tableNo").value;
+    const date = document.getElementById("date").value;
+    const time = document.getElementById("time").value;
+
+    if(!name || !mobile || !table || !date || !time){
+        alert("મહેરબાની કરીને બધી વિગતો ભરો!");
+        return;
+    }
+
+    document.getElementById("sName").innerText = name;
+    document.getElementById("sMobile").innerText = mobile;
+    document.getElementById("sTable").innerText = table;
+    document.getElementById("sDate").innerText = date;
+    document.getElementById("sTime").innerText = time;
+
+    document.getElementById("bookingPage").style.display = "none";
+    document.getElementById("successPage").style.display = "block";
+}
+
+function submitToFlask() {
+    document.getElementById("bookingForm").submit();
+}
+</script>
+
+{% include '_footer.html' %}
+</body>
+</html>

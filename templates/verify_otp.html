@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OTP Verification</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            background: #fff7f0; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            height: 100vh; 
+            margin: 0; 
+        }
+        .card { 
+            background: white; 
+            padding: 40px; 
+            border-radius: 10px; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1); 
+            text-align: center; 
+            border-top: 5px solid #683300; 
+            width: 320px; 
+        }
+        h2 {
+            color: #333;
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+        p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+        input { 
+            width: 100%; 
+            padding: 12px; 
+            margin: 15px 0; 
+            border: 1px solid #ddd; 
+            border-radius: 5px; 
+            box-sizing: border-box; 
+        }
+        button { 
+            background: #683300; 
+            color: white; 
+            border: none; 
+            width: 100%; 
+            padding: 12px; 
+            border-radius: 5px; 
+            cursor: pointer; 
+            font-weight: bold; 
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background: #522800;
+        }
+        .btn-link { 
+            background: none; 
+            border: none; 
+            color: #683300; 
+            text-decoration: underline; 
+            cursor: pointer; 
+            padding: 0; 
+            font-weight: bold;
+            font-size: 14px; 
+        }
+        .btn-link:hover {
+            color: #522800;
+        }
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #683300;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        /* Flash messages styling */
+        .flash {
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        .flash-success { background: #e6f4ea; color: #137333; }
+        .flash-error { background: #fce8e6; color: #c5221f; }
+        
+        .resend-container {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #555;
+        }
+    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='public_bg.css') }}">
+</head>
+<body class="page-animate page-verify-otp">
+
+    <div class="floating-bg-icons">
+        <i class="fas fa-ice-cream" style="top: 8%; left: 4%; animation-duration: 6s; font-size: 3rem;"></i>
+        <i class="fas fa-ice-cream" style="top: 15%; left: 25%; animation-duration: 7s; font-size: 2.2rem;"></i>
+        <i class="fas fa-ice-cream" style="top: 25%; left: 70%; animation-duration: 8s; font-size: 2.8rem;"></i>
+        <i class="fas fa-ice-cream" style="top: 40%; left: 12%; animation-duration: 6.5s; font-size: 2.5rem;"></i>
+        <i class="fas fa-ice-cream" style="top: 60%; left: 85%; animation-duration: 7.5s; font-size: 3.2rem;"></i>
+        <i class="fas fa-ice-cream" style="bottom: 10%; left: 30%; animation-duration: 9s; font-size: 2.7rem;"></i>
+        <i class="fas fa-ice-cream" style="bottom: 20%; left: 60%; animation-duration: 8.5s; font-size: 2.4rem;"></i>
+        <i class="fas fa-utensils" style="top: 12%; right: 15%; animation-duration: 7.5s; font-size: 2rem;"></i>
+        <i class="fas fa-utensils" style="top: 50%; left: 45%; animation-duration: 8.5s; font-size: 2.2rem;"></i>
+        <i class="fas fa-heart" style="bottom: 15%; left: 8%; animation-duration: 6.5s; font-size: 2.2rem;"></i>
+        <i class="fas fa-heart" style="top: 30%; right: 8%; animation-duration: 7.2s; font-size: 2.5rem;"></i>
+        <i class="fas fa-cookie-bite" style="top: 75%; left: 20%; animation-duration: 8s; font-size: 2.6rem;"></i>
+        <i class="fas fa-cookie-bite" style="top: 20%; left: 45%; animation-duration: 6.8s; font-size: 2.3rem;"></i>
+        <i class="fas fa-mug-hot" style="bottom: 35%; right: 12%; animation-duration: 9s; font-size: 2.4rem;"></i>
+        <i class="fas fa-star" style="top: 45%; right: 30%; animation-duration: 6s; font-size: 2rem;"></i>
+        <i class="fas fa-candy-cane" style="bottom: 8%; right: 35%; animation-duration: 8.2s; font-size: 2.5rem;"></i>
+    </div>
+
+<div class="card">
+    <h2>OTP Verification</h2>
+    <p>Enter the 6-digit OTP sent to your email address.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="flash {% if category == 'success' %}flash-success{% else %}flash-error{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <form action="{{ url_for('verify_otp') }}" method="POST">
+        <input type="text" name="otp" required placeholder="Enter OTP" maxlength="6">
+        <button type="submit">Verify OTP</button>
+    </form>
+
+    <div class="resend-container">
+        <form action="{{ url_for('resend_otp') }}" method="POST" style="display: inline;">
+            <span>Didn't receive OTP? </span>
+            <button type="submit" class="btn-link">Resend OTP</button>
+        </form>
+    </div>
+
+    <hr style="border: 0; border-top: 1px solid #eee; margin-top: 20px;">
+
+    <a href="{{ url_for('login') }}" class="back-link">← Back to Login</a>
+</div>
+
+{% include '_footer.html' %}
+</body>
+</html>

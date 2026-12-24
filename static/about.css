@@ -1,0 +1,319 @@
+    /* General Reset */
+    * {
+        margin: 0%;
+        padding: 0%;
+        box-sizing: border-box;
+        list-style: none;
+        text-decoration: none;
+        font-family: 'Poppins', sans-serif; 
+    }
+
+    /* Header */
+    .header {
+        background: rgba(255, 255, 255, 0.95);
+        /* થોડું પારદર્શક સફેદ */
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 8%;
+        height: 80px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+
+    .header__title {
+        font-size: 24px;
+        /* લોગોની સાઈઝ પ્રોપર કરી */
+        font-weight: 700;
+        color: #FFA955;
+    }
+
+    .header__title span {
+        color: #683300;
+    }
+
+    .header__menus {
+        display: flex;
+        gap: 20px;
+        font-size: 15px;
+    }
+
+    .header__menus li a {
+        color: #683300;
+        font-weight: 600;
+        transition: 0.3s;
+        padding: 6px 12px;
+        border-radius: 4px;
+    }
+
+    /* માઉસ ઉપર લઈ જવાથી અને એક્ટિવ પેજ પર બેકગ્રાઉન્ડ ઇફેક્ટ આવશે */
+    .header__menus li a:hover,
+    .header__menus li a.active {
+        color: white;
+        background: #FFA955;
+    }
+
+    /* Auth Buttons */
+    .auth-buttons {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .user-name {
+        font-weight: 600;
+        color: #683300;
+    }
+
+    .login-link {
+        color: #683300;
+        font-weight: 600;
+    }
+
+    .register-btn {
+        background: #683300;
+        color: white;
+        padding: 8px 16px;
+        border-radius: 20px;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+    .register-btn:hover {
+        background: #FFA955;
+    }
+
+    /* --- Main About Section --- */
+    .about-section {
+        padding: 60px 8%;
+        background: #fff5eb;
+        /* આઈસ્ક્રીમ લુક માટે ક્રીમી સોફ્ટ બેકગ્રાઉન્ડ */
+    }
+
+    .scroll-reveal {
+        opacity: 0;
+        transform: translateY(28px);
+        transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .scroll-reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .about-container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 50px;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .about-content {
+        flex: 1;
+    }
+
+    .section-title {
+        font-size: 36px;
+        color: #683300;
+        margin-bottom: 10px;
+        font-weight: 700;
+    }
+
+    .subtitle {
+        font-size: 20px;
+        color: #FFA955;
+        margin-bottom: 20px;
+        font-weight: 600;
+    }
+
+    .about-text {
+        font-size: 15px;
+        line-height: 1.8;
+        color: #444;
+        margin-bottom: 20px;
+    }
+
+    .gujarati-text {
+        border-left: 4px solid #FFA955;
+        padding-left: 15px;
+        font-style: italic;
+        color: #555;
+    }
+
+    /* શૉપ ઈમેજ સ્ટાઈલ */
+    .about-shop-image {
+        flex: 1;
+        position: relative;
+        display: flex;
+        justify-content: center;
+    }
+
+    .shop-img {
+        width: 100%;
+        max-width: 450px;
+        height: 350px;
+        object-fit: cover;
+        border-radius: 20px;
+        box-shadow: 0 15px 35px rgba(104, 51, 0, 0.15);
+        border: 5px solid white;
+    }
+
+    .experience-badge {
+        position: absolute;
+        bottom: -20px;
+        right: 20px;
+        background: #683300;
+        color: white;
+        padding: 15px 20px;
+        border-radius: 15px;
+        text-align: center;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .experience-badge span {
+        display: block;
+        font-size: 12px;
+        text-transform: uppercase;
+    }
+
+    .experience-badge strong {
+        font-size: 22px;
+        color: #FFA955;
+    }
+
+    /* --- Speciality Section (Cards Grid) --- */
+    .speciality-section {
+        padding: 60px 8%;
+        background: #ffffff;
+        text-align: center;
+    }
+
+    .sub-heading {
+        font-size: 30px;
+        color: #683300;
+        margin-bottom: 40px;
+        position: relative;
+        display: inline-block;
+    }
+
+    .sub-heading::after {
+        content: '';
+        width: 60px;
+        height: 3px;
+        background: #FFA955;
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .speciality-grid {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        flex-wrap: wrap;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .spec-card {
+        background: #fff;
+        border-radius: 15px;
+        overflow: hidden;
+        width: 320px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+        border: 1px solid #f5ebe0;
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .spec-card.scroll-reveal:nth-child(2) {
+        transition-delay: 0.1s;
+    }
+
+    .spec-card.scroll-reveal:nth-child(3) {
+        transition-delay: 0.2s;
+    }
+
+    .spec-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 35px rgba(104, 51, 0, 0.12);
+    }
+
+    .spec-img-box {
+        width: 100%;
+        height: 180px;
+        overflow: hidden;
+    }
+
+    .spec-img-box img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s;
+    }
+
+    .spec-card:hover .spec-img-box img {
+        transform: scale(1.1);
+        /* હોવર કરવાથી ઈમેજ ઝૂમ થશે */
+    }
+
+    .spec-info {
+        padding: 25px 20px;
+        position: relative;
+    }
+
+    .spec-icon {
+        font-size: 35px;
+        color: #FFA955;
+        margin-bottom: 15px;
+    }
+
+    .spec-info h3 {
+        font-size: 18px;
+        color: #683300;
+        margin-bottom: 10px;
+    }
+
+    .spec-info p {
+        font-size: 14px;
+        color: #666;
+        line-height: 1.5;
+    }
+
+    /* Responsive Design (મોબાઈલ માટે) */
+    @media (max-width: 768px) {
+        header {
+            flex-direction: column;
+            height: auto;
+            padding: 15px;
+            gap: 10px;
+        }
+
+        .about-container {
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .gujarati-text {
+            border-left: none;
+            border-top: 2px solid #FFA955;
+            padding-left: 0;
+            padding-top: 10px;
+        }
+
+        .shop-img {
+            max-width: 100%;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .scroll-reveal {
+            opacity: 1;
+            transform: none;
+            transition: none;
+        }
+    }

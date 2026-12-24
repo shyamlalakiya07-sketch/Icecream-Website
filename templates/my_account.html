@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account | Ice Cream Delights</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='Booktable.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .account-container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+        }
+        .profile-card, .history-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            height: fit-content;
+        }
+        .profile-card { border-top: 5px solid #683300; }
+        .profile-avatar {
+            text-align: center;
+            font-size: 70px;
+            color: #FFA955;
+            margin-bottom: 15px;
+        }
+        .profile-card h3 { color: #683300; margin-bottom: 15px; text-align: center; }
+        
+        .form-group { margin-bottom: 12px; }
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: bold;
+            color: #444;
+            margin-bottom: 3px;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            box-sizing: border-box;
+            background-color: #f9f9f9;
+        }
+        .form-group input:not(:read-only) {
+            background-color: #fff;
+            border-color: #683300;
+        }
+
+        .btn-action {
+            background: #FFA955;
+            color: #683300;
+            border: none;
+            padding: 10px;
+            width: 100%;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+        .btn-action:hover { background: #e09244; }
+
+        .btn-save {
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 10px;
+            width: 100%;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            display: none; 
+        }
+
+        .history-card h2 {
+            color: #683300;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #fff7f0;
+            padding-bottom: 10px;
+            font-size: 1.5rem;
+        }
+
+        details {
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+        summary {
+            background: #fff7f0;
+            color: #683300;
+            padding: 12px 15px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        summary:hover { background: #ffefe0; }
+        .dropdown-content { padding: 15px; background: #fafafa; }
+
+        .status-badge {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+        .status-confirmed { background: #d4edda; color: #155724; }
+        .status-completed { background: #e2e3e5; color: #383d41; }
+        .status-pending { background: #fff3cd; color: #856404; }
+        
+        .btn-delete {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 8px;
+        }
+    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="page-animate page-account">
+
+    <div class="floating-bg-icons">
+        <i class="fas fa-ice-cream" style="top: 8%; left: 4%; animation-duration: 6s; font-size: 3rem;"></i>
+        <i class="fas fa-ice-cream" style="top: 15%; left: 25%; animation-duration: 7s; font-size: 2.2rem;"></i>
+        <i class="fas fa-ice-cream" style="top: 25%; left: 70%; animation-duration: 8s; font-size: 2.8rem;"></i>
+        <i class="fas fa-ice-cream" style="top: 40%; left: 12%; animation-duration: 6.5s; font-size: 2.5rem;"></i>
+        <i class="fas fa-ice-cream" style="top: 60%; left: 85%; animation-duration: 7.5s; font-size: 3.2rem;"></i>
+        <i class="fas fa-ice-cream" style="bottom: 10%; left: 30%; animation-duration: 9s; font-size: 2.7rem;"></i>
+        <i class="fas fa-ice-cream" style="bottom: 20%; left: 60%; animation-duration: 8.5s; font-size: 2.4rem;"></i>
+        <i class="fas fa-utensils" style="top: 12%; right: 15%; animation-duration: 7.5s; font-size: 2rem;"></i>
+        <i class="fas fa-utensils" style="top: 50%; left: 45%; animation-duration: 8.5s; font-size: 2.2rem;"></i>
+        <i class="fas fa-heart" style="bottom: 15%; left: 8%; animation-duration: 6.5s; font-size: 2.2rem;"></i>
+        <i class="fas fa-heart" style="top: 30%; right: 8%; animation-duration: 7.2s; font-size: 2.5rem;"></i>
+        <i class="fas fa-cookie-bite" style="top: 75%; left: 20%; animation-duration: 8s; font-size: 2.6rem;"></i>
+        <i class="fas fa-cookie-bite" style="top: 20%; left: 45%; animation-duration: 6.8s; font-size: 2.3rem;"></i>
+        <i class="fas fa-mug-hot" style="bottom: 35%; right: 12%; animation-duration: 9s; font-size: 2.4rem;"></i>
+        <i class="fas fa-star" style="top: 45%; right: 30%; animation-duration: 6s; font-size: 2rem;"></i>
+        <i class="fas fa-candy-cane" style="bottom: 8%; right: 35%; animation-duration: 8.2s; font-size: 2.5rem;"></i>
+    </div>
+
+    <header class="header">
+        <div class="logo">
+           <h1 class="header__title"> 🍦Ice cream <span>Delights</span></h1>
+        </div>
+        <nav>
+            <ul class="header__menus">
+                <li><a href="{{ url_for('index') }}">Home</a></li>
+                <li><a href="{{ url_for('menu') }}">Menu</a></li>
+                <li><a href="{{ url_for('book_table') }}">Book Table</a></li>
+                <li><a href="{{ url_for('contact') }}">Contact</a></li>
+                <li><a href="{{ url_for('about') }}">About Us</a></li>
+            </ul>
+        </nav>
+        <div class="auth-buttons">
+            <span style="color: #FFA955; font-weight: bold; margin-right: 15px;"><i class="fas fa-user-circle"></i> {{ session.get('user') }}</span>
+            <a href="{{ url_for('logout') }}" style="background: #e74c3c; color:white; padding:8px 15px; border-radius:5px; text-decoration: none;">Logout</a>
+        </div>
+    </header>
+
+    <div class="account-container">
+        
+        <!-- LEFT SIDE: Profile & Editable Form -->
+        <div class="profile-card">
+            <div class="profile-avatar">
+                <i class="fas fa-user-circle"></i>
+            </div>
+            <h3>{{ user.username if user and user.username else session.get('user', 'User') }}</h3>
+            
+            <form action="{{ url_for('update_profile') }}" method="POST" id="profileForm">
+                <div class="form-group">
+                    <label>Username / Name:</label>
+                    <input type="text" name="username" id="field-user" value="{{ user.username if user and user.username else session.get('user', '') }}" readonly required>
+                </div>
+                <div class="form-group">
+                    <label>Email Address:</label>
+                    <input type="email" name="email" id="field-email" value="{{ user.email if user and user.email else session.get('email', '') }}" readonly required>
+                </div>
+                <div class="form-group">
+                    <label>Mobile Number:</label>
+                    <input type="text" name="mobile" id="field-mobile" value="{{ user.mobile if user and user.mobile else (user.phone if user and user.phone else session.get('mobile', '')) }}" placeholder="મોબાઈલ નંબર દાખલ કરો" readonly>
+                </div>
+                <div class="form-group" id="passwordGroup" style="display: none;">
+                    <label>New Password:</label>
+                    <input type="password" name="password" placeholder="નવો પાસવર્ડ દાખલ કરો (ખાલી રાખી શકો છો)">
+                </div>
+
+                <!-- Edit & Save Buttons -->
+                <button type="button" class="btn-action" id="editBtn" onclick="enableEditing()">
+                    <i class="fas fa-edit"></i> Edit Profile
+                </button>
+                <button type="submit" class="btn-save" id="saveBtn">
+                    <i class="fas fa-save"></i> Save Changes
+                </button>
+            </form>
+        </div>
+
+        <!-- RIGHT SIDE: Dropdown History Sections -->
+        <div class="history-card">
+            <h2><i class="fas fa-history"></i> Your Dashboard & History</h2>
+            
+            <!-- 🛒 1. ONLINE ORDERS DROPDOWN -->
+            <details>
+                <summary>
+                    <span><i class="fas fa-shopping-bag"></i> Online Orders History</span>
+                    <i class="fas fa-chevron-down"></i>
+                </summary>
+                <div class="dropdown-content">
+                    {% set has_orders = false %}
+                    {% if bookings %}
+                        {% for b in bookings %}
+                            {% set table_str = b.table_no|string|lower if b.table_no else '' %}
+                            {% if not b.table_no or table_str in ['', 'none', 'online', '0', 'null'] %}
+                                {% set has_orders = true %}
+                                <div style="background: #f0f7ff; padding: 12px; border-radius: 6px; margin-bottom: 10px; border-left: 4px solid #3498db;">
+                                    <div style="display: flex; justify-content: space-between; font-weight: bold; margin-bottom: 5px;">
+                                        <span style="color: #2980b9;">Order #{{ b.id }}</span>
+                                        <!-- ડાયનેમિક સ્ટેટસ બેજ -->
+                                        <span class="status-badge {% if b.status == 'Confirmed' or b.status == 'Delivered' %}status-confirmed{% elif b.status == 'Completed' %}status-completed{% else %}status-pending{% endif %}">
+                                            {{ b.status if b.status else 'Pending' }}
+                                        </span>
+                                    </div>
+                                    <p style="margin: 3px 0; font-size: 13px;"><strong>Items:</strong> {{ b.items_json if b.items_json else 'Online Order' }}</p>
+                                    <p style="margin: 3px 0; font-size: 13px; color: #27ae60;"><strong>Total:</strong> ₹{{ "%.2f"|format(b.total_price|float) if b.total_price else "0.00" }}</p>
+                                    <a href="{{ url_for('delete_user_order', id=b.id) }}" class="btn-delete" onclick="return confirm('આ ઓર્ડર ડિલીટ કરવો છે?')">Delete</a>
+                                </div>
+                            {% endif %}
+                        {% endfor %}
+                    {% endif %}
+                    {% if not has_orders %}
+                        <p style="color: #777; font-size: 13px; text-align: center; margin: 10px 0;">કોઈ ઓનલાઈન ઓર્ડર ઉપલબ્ધ નથી.</p>
+                    {% endif %}
+                </div>
+            </details>
+
+            <!-- 🪑 2. TABLE BOOKINGS DROPDOWN -->
+            <details>
+                <summary>
+                    <span><i class="fas fa-chair"></i> Table Bookings History</span>
+                    <i class="fas fa-chevron-down"></i>
+                </summary>
+                <div class="dropdown-content">
+                    {% set has_tables = false %}
+                    {% if bookings %}
+                        {% for b in bookings %}
+                            {% set table_str = b.table_no|string|lower if b.table_no else '' %}
+                            {% if b.table_no and table_str not in ['', 'none', 'online', '0', 'null'] %}
+                                {% set has_tables = true %}
+                                <div style="background: #fff7f0; padding: 12px; border-radius: 6px; margin-bottom: 10px; border-left: 4px solid #FFA955;">
+                                    <div style="display: flex; justify-content: space-between; font-weight: bold; margin-bottom: 5px;">
+                                        <span style="color: #683300;">Table #{{ b.table_no }}</span>
+                                        <!-- ડાયનેમિક સ્ટેટસ બેજ -->
+                                        <span class="status-badge {% if b.status == 'Confirmed' %}status-confirmed{% elif b.status == 'Completed' %}status-completed{% else %}status-pending{% endif %}">
+                                            {{ b.status if b.status else 'Pending' }}
+                                        </span>
+                                    </div>
+                                    <p style="margin: 3px 0; font-size: 13px; color: #d35400;"><strong>Bill Amount:</strong> ₹{{ "%.2f"|format(b.total_price|float) if b.total_price else "0.00" }}</p>
+                                    <a href="{{ url_for('delete_user_order', id=b.id) }}" class="btn-delete" onclick="return confirm('આ બુકિંગ ડિલીટ કરવું છે?')">Delete</a>
+                                </div>
+                            {% endif %}
+                        {% endfor %}
+                    {% endif %}
+                    {% if not has_tables %}
+                        <p style="color: #777; font-size: 13px; text-align: center; margin: 10px 0;">કોઈ ટેબલ બુકિંગ ઉપલબ્ધ નથી.</p>
+                    {% endif %}
+                </div>
+            </details>
+
+            <!-- ✉️ 3. MESSAGES HISTORY DROPDOWN -->
+            <details>
+                <summary>
+                    <span><i class="fas fa-envelope"></i> Your Messages & Support History</span>
+                    <i class="fas fa-chevron-down"></i>
+                </summary>
+                <div class="dropdown-content">
+                    {% if user_messages %}
+                        {% for msg in user_messages %}
+                            <div style="background: #f9f9f9; padding: 10px; border-radius: 6px; margin-bottom: 10px; border-left: 4px solid #683300;">
+                                <p style="margin: 0; font-size: 13px; color: #333;"><strong>Message:</strong> {{ msg.message }}</p>
+                                <p style="margin: 5px 0 0 0; font-size: 11px; color: #777;">Sent on: {{ msg.date if msg.date else 'N/A' }}</p>
+                            </div>
+                        {% endfor %}
+                    {% else %}
+                        <p style="color: #777; font-size: 13px; text-align: center; margin: 10px 0;">કોઈ મેસેજ મોકલવામાં આવ્યો નથી.</p>
+                    {% endif %}
+                </div>
+            </details>
+
+        </div>
+
+    </div>
+
+    <!-- JavaScript for Toggle Edit Mode -->
+    <script>
+        function enableEditing() {
+            document.getElementById('field-user').removeAttribute('readonly');
+            document.getElementById('field-email').removeAttribute('readonly');
+            document.getElementById('field-mobile').removeAttribute('readonly');
+            
+            document.getElementById('passwordGroup').style.display = 'block';
+            
+            document.getElementById('editBtn').style.display = 'none';
+            document.getElementById('saveBtn').style.display = 'block';
+        }
+    </script>
+
+{% include '_footer.html' %}
+</body>
+</html>

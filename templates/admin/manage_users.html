@@ -1,0 +1,66 @@
+{% extends "admin/admin_base.html" %}
+{% block content %}
+
+<div style="padding: 30px; background-color: #f4f7f6; min-height: 100vh; font-family: 'Segoe UI', sans-serif;">
+    
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+        <h2 style="color: #683300; margin: 0; font-size: 1.8rem; border-left: 5px solid #683300; padding-left: 15px;">
+            <i class="fas fa-users-cog"></i> User Management
+        </h2>
+        <span style="background: #683300; color: white; padding: 5px 15px; border-radius: 20px; font-size: 0.9rem;">
+            Total Registered Users: {{ users|length }}
+        </span>
+    </div>
+
+    <div style="overflow-x: auto; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); background: white;">
+        <table style="width: 100%; border-collapse: collapse; min-width: 800px;">
+            <thead>
+                <tr style="background: #2c3e50; color: white; text-align: left;">
+                    <th style="padding: 18px;">User ID</th>
+                    <th style="padding: 18px;">Username / Name</th>
+                    <th style="padding: 18px;">Gmail</th>
+                    <th style="padding: 18px; text-align: center;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                <tr style="border-bottom: 1px solid #f0f0f0; transition: background 0.3s;" onmouseover="this.style.backgroundColor='#f9fbfd'" onmouseout="this.style.backgroundColor='white'">
+                    
+                    <td style="padding: 15px; font-weight: bold; color: #2c3e50;">#{{ user.id }}</td>
+                    
+                    <td style="padding: 15px; color: #444; font-weight: 600;">
+                        <i class="fas fa-user-circle" style="margin-right: 8px; color: #683300;"></i> {{ user.fullname if user.fullname else user.name }}
+                    </td>
+                    
+                    <td style="padding: 15px;">
+                        <div style="display: flex; align-items: center; color: #34495e;">
+                            <i class="fas fa-envelope" style="color: #e74c3c; margin-right: 10px; font-size: 1.1rem;"></i>
+                            <span style="font-family: 'Courier New', Courier, monospace; background: #f1f1f1; padding: 3px 8px; border-radius: 4px;">
+                                {{ user.email }}
+                            </span>
+                        </div>
+                    </td>
+                    
+                    <td style="padding: 15px; text-align: center;">
+                        <!-- 🗑️ Correct Delete Link with Confirm Dialog -->
+                        <a href="{{ url_for('delete_user', id=user.id) }}" 
+                           onclick="return confirm('શું તમે ખરેખર આ યુઝરને રીમુવ કરવા માંગો છો?');" 
+                           style="background: #e74c3c; color: white; text-decoration: none; padding: 8px 15px; border-radius: 6px; font-size: 0.85rem; font-weight: 600; display: inline-block; transition: 0.3s;">
+                            <i class="fas fa-user-slash"></i> Remove User
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% if not users %}
+    <div style="text-align: center; padding: 60px; background: white; border-radius: 12px; margin-top: 25px;">
+        <i class="fas fa-user-friends" style="font-size: 4rem; color: #ddd;"></i>
+        <p style="color: #888; margin-top: 20px; font-size: 1.1rem;">હજી સુધી કોઈ યુઝરે રજીસ્ટ્રેશન કર્યું નથી.</p>
+    </div>
+    {% endif %}
+</div>
+
+{% endblock %}

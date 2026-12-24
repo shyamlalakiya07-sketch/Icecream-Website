@@ -1,0 +1,177 @@
+{% extends "admin/admin_base.html" %}
+{% block content %}
+
+<div style="padding: 30px; background-color: #f9f9f9; min-height: 100vh; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+    
+    <!-- Top Header -->
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; flex-wrap: wrap; gap: 15px;">
+        <h2 style="color: #683300; margin: 0; font-size: 1.8rem; border-left: 5px solid #683300; padding-left: 15px;">
+            <i class="fas fa-utensils"></i> All Menu Products
+        </h2>
+        
+        <div style="display: flex; align-items: center; gap: 15px;">
+            <p style="color: #666; font-size: 0.9rem; margin: 0;">કુલ પ્રોડક્ટ્સ: <strong id="product-count">{{ items|length }}</strong></p>
+            <a href="{{ url_for('add_product') }}" style="background: #683300; color: white; padding: 10px 18px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 0.9rem; box-shadow: 0 4px 10px rgba(104,51,0,0.2);">
+                <i class="fas fa-plus"></i> Add New Product
+            </a>
+        </div>
+    </div>
+
+    <!-- Filter & Search Bar Section -->
+    <div style="background: white; padding: 20px; border-radius: 12px; margin-bottom: 25px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); display: flex; gap: 15px; flex-wrap: wrap; align-items: center;">
+        
+        <!-- Search Input -->
+        <div style="flex: 1; min-width: 220px;">
+            <input type="text" id="searchInput" onkeyup="filterProducts()" placeholder="🔍 Search product by name..." 
+                   style="width: 100%; padding: 10px 15px; border: 1px solid #ddd; border-radius: 8px; outline: none; font-size: 0.95rem; box-sizing: border-box;">
+        </div>
+
+        <!-- Category Filter Dropdown -->
+        <div style="min-width: 200px;">
+            <select id="categoryFilter" onchange="filterProducts()" 
+                    style="width: 100%; padding: 10px 15px; border: 1px solid #ddd; border-radius: 8px; outline: none; font-size: 0.95rem; background: #fff; cursor: pointer;">
+                <option value="ALL">All Categories</option>
+                <option value="Icecream">Icecream Flavours</option>
+                <option value="Sundaes">Sundaes</option>
+                <option value="Cups & Cones">Cups & Cones</option>
+                <option value="Milkshakes">Milkshakes</option>
+                <option value="Special Desserts">Special Desserts</option>
+                <option value="Lassi">Lassi</option>
+            </select>
+        </div>
+    </div>
+    
+    <!-- Table Container -->
+    <div style="overflow-x: auto; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); background: white;">
+        <table id="productTable" style="width: 100%; border-collapse: collapse; min-width: 800px;">
+            <thead>
+                <tr style="background: #683300; color: white; text-align: left;">
+                    <th style="padding: 18px;">Image</th>
+                    <th style="padding: 18px;">Product Name</th>
+                    <th style="padding: 18px;">Category</th>
+                    <th style="padding: 18px;">Price</th>
+                    <th style="padding: 18px;">Total Sold (વેચાયેલ)</th>
+                    <th style="padding: 18px;">Remaining Stock (બાકી)</th>
+                    <th style="padding: 18px; text-align: center;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in items %}
+                <tr class="product-row" data-category="{{ item.category }}" 
+                    style="border-bottom: 1px solid #f0f0f0; transition: all 0.2s;" 
+                    onmouseover="this.style.backgroundColor='#fffbf5'" 
+                    onmouseout="this.style.backgroundColor='white'">
+                    
+                    <td style="padding: 15px;">
+                        <img src="{{ url_for('static', filename=item.image_url) }}" 
+                             style="width: 70px; height: 70px; border-radius: 10px; object-fit: cover; border: 2px solid #eee;" 
+                             alt="{{ item.name }}">
+                    </td>
+                    
+                    <td class="product-name" style="padding: 15px; font-weight: 600; color: #444; font-size: 1.1rem;">
+                        {{ item.name }}
+                    </td>
+                    
+                    <td style="padding: 15px;">
+                        <span style="background: #ffebd7; color: #683300; padding: 6px 14px; border-radius: 30px; font-size: 0.8rem; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px;">
+                            {{ item.category }}
+                        </span>
+                    </td>
+                    
+                    <td style="padding: 15px; font-weight: 700; color: #27ae60; font-size: 1.2rem;">
+                        ₹{{ item.price }}
+                    </td>
+                    
+                    <td style="padding: 15px; font-weight: bold; color: #2980b9; font-size: 1rem;">
+                        🛍️ {{ item.total_sold if item.total_sold is not none else 0 }} Qty
+                    </td>
+                    
+                    <td style="padding: 15px;">
+                        {% if item.stock is not none and item.stock <= 0 %}
+                            <span style="background: #fadbd8; color: #78281f; padding: 6px 12px; border-radius: 20px; font-weight: bold; font-size: 0.85rem;">
+                                ❌ Out of Stock (0)
+                            </span>
+                        {% elif item.stock is not none and item.stock <= 5 %}
+                            <span style="background: #fdebd0; color: #7e5109; padding: 6px 12px; border-radius: 20px; font-weight: bold; font-size: 0.85rem;">
+                                ⚠️ Low Stock ({{ item.stock }})
+                            </span>
+                        {% else %}
+                            <span style="background: #d4efdf; color: #145a32; padding: 6px 12px; border-radius: 20px; font-weight: bold; font-size: 0.85rem;">
+                                ✅ In Stock ({{ item.stock if item.stock is not none else 100 }})
+                            </span>
+                        {% endif %}
+                    </td>
+                    
+                    <td style="padding: 15px; text-align: center;">
+                        <a href="{{ url_for('edit_product', id=item.id) }}" 
+                           title="Edit Product"
+                           style="display: inline-block; background: #2ecc71; color: white; padding: 8px 15px; border-radius: 6px; text-decoration: none; margin-right: 10px; font-size: 0.9rem; font-weight: 600; transition: 0.3s;">
+                            <i class="fas fa-edit"></i> Edit
+                        </a>
+                        
+                        <a href="{{ url_for('delete_product', id=item.id) }}" 
+                           title="Delete Product"
+                           onclick="return confirm('શું તમે ખરેખર આ પ્રોડક્ટ ડિલીટ કરવા માંગો છો?')" 
+                           style="display: inline-block; background: #e74c3c; color: white; padding: 8px 15px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; font-weight: 600; transition: 0.3s;">
+                            <i class="fas fa-trash-alt"></i> Delete
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- No Products Found Message -->
+    <div id="no-data-msg" style="display: none; text-align: center; padding: 50px; background: white; border-radius: 12px; margin-top: 25px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+        <i class="fas fa-search" style="font-size: 3rem; color: #ccc;"></i>
+        <h3 style="color: #777; margin-top: 15px;">કોઈ પ્રોડક્ટ મળી નથી.</h3>
+        <p style="color: #aaa; margin: 0;">તમારા ફિલ્ટર અથવા સર્ચ સાથે મળતી આવતી પ્રોડક્ટ્સ ઉપલબ્ધ નથી.</p>
+    </div>
+
+    {% if not items %}
+        <div style="text-align: center; padding: 60px; background: white; border-radius: 12px; margin-top: 25px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+            <i class="fas fa-box-open" style="font-size: 4rem; color: #ddd;"></i>
+            <h3 style="color: #888; margin-top: 20px;">હજી સુધી કોઈ પ્રોડક્ટ ઉમેરવામાં આવી નથી.</h3>
+            <p style="color: #aaa;">નવી આઈટમ્સ ઉમેરવા માટે 'Add New Product' નો ઉપયોગ કરો.</p>
+        </div>
+    {% endif %}
+</div>
+
+<!-- JavaScript for Filter & Live Search -->
+<script>
+function filterProducts() {
+    const searchVal = document.getElementById('searchInput').value.toLowerCase().trim();
+    const categoryVal = document.getElementById('categoryFilter').value.toLowerCase();
+    const rows = document.querySelectorAll('.product-row');
+    let visibleCount = 0;
+
+    rows.forEach(row => {
+        const name = row.querySelector('.product-name').innerText.toLowerCase();
+        const category = row.getAttribute('data-category').toLowerCase();
+
+        const matchesSearch = name.includes(searchVal);
+        const matchesCategory = (categoryVal === 'all') || (category === categoryVal);
+
+        if (matchesSearch && matchesCategory) {
+            row.style.display = '';
+            visibleCount++;
+        } else {
+            row.style.display = 'none';
+        }
+    });
+
+    // Update Product Count
+    document.getElementById('product-count').innerText = visibleCount;
+
+    // Show/Hide No Data Message
+    const noDataMsg = document.getElementById('no-data-msg');
+    if (visibleCount === 0 && rows.length > 0) {
+        noDataMsg.style.display = 'block';
+    } else {
+        noDataMsg.style.display = 'none';
+    }
+}
+</script>
+
+{% endblock %}

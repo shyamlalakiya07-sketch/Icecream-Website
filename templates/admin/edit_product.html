@@ -1,0 +1,62 @@
+{% extends "admin/admin_base.html" %}
+{% block content %}
+<div style="max-width: 500px; margin: 50px auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 0 20px rgba(0,0,0,0.1);">
+    <h2 style="color: #683300; text-align: center;">Edit Product</h2>
+    
+    <form method="POST" enctype="multipart/form-data">
+        <div style="margin-bottom: 15px;">
+            <label style="font-weight: bold; color: #683300;">Product Name:</label>
+            <input type="text" name="name" value="{{ product.name }}" style="width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ccc; border-radius: 5px;" required>
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label style="font-weight: bold; color: #683300;">Description (વર્ણન):</label>
+            <textarea name="description" rows="4" style="width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ccc; border-radius: 5px; resize: vertical;" placeholder="Enter product details...">{{ product.description if product.description else '' }}</textarea>
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label style="font-weight: bold; color: #683300;">Price (₹):</label>
+            <input type="number" step="0.01" name="price" value="{{ product.price }}" style="width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ccc; border-radius: 5px;" required>
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label style="font-weight: bold; color: #683300;">Stock Quantity (બાકી જથ્થો):</label>
+            <input type="number" name="stock" value="{{ product.stock if product.stock is not none else 100 }}" min="0" style="width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ccc; border-radius: 5px;" required>
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label style="font-weight: bold; color: #683300;">Category:</label>
+            <select name="category" style="width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ccc; border-radius: 5px;">
+                <option value="Icecream" {% if product.category == 'Icecream' %}selected{% endif %}>ICECREAM FLAVOURS</option>
+                <option value="Sundaes" {% if product.category == 'Sundaes' %}selected{% endif %}>SUNDAES</option>
+                <option value="Cups & Cones" {% if product.category == 'Cups & Cones' %}selected{% endif %}>ICECREAM CUPS & CONES</option>
+                <option value="Milkshakes" {% if product.category == 'Milkshakes' %}selected{% endif %}>MILKSHAKES</option>
+                <option value="Special Desserts" {% if product.category == 'Special Desserts' %}selected{% endif %}>SPECIAL DESSERTS</option>
+                <option value="Lassi" {% if product.category == 'Lassi' %}selected{% endif %}>LASSI</option>
+            </select>
+        </div>
+
+        <!-- 🖼️ Current Product Image Preview -->
+        {% if product.image_url %}
+        <div style="margin-bottom: 15px;">
+            <label style="font-weight: bold; color: #683300; display: block; margin-bottom: 5px;">હાલની ઈમેજ (Current Main Image):</label>
+            <img src="{{ url_for('static', filename=product.image_url) }}" alt="Current Image" style="width: 100px; height: 100px; object-fit: cover; border-radius: 8px; border: 1px solid #ddd;">
+        </div>
+        {% endif %}
+
+        <!-- 📸 Upload New Product Images -->
+        <div style="margin-bottom: 20px;">
+            <label style="font-weight: bold; color: #683300;">નવા ફોટા અપલોડ કરો (નવા ફોટા સિલેક્ટ કરશો તો જ જૂના બદલાશે):</label>
+            <input type="file" name="images" multiple accept="image/*" style="margin-top: 5px; width: 100%;">
+            <small style="color: #666; display: block; margin-top: 3px;">
+                * Ctrl/Shift દબાવીને એક સાથે ૩ ફોટા સુધી સિલેક્ટ કરી શકો છો.
+            </small>
+        </div>
+
+        <button type="submit" style="width: 100%; background: #683300; color: white; padding: 12px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; font-size: 1rem;">
+            Update Product
+        </button>
+        <a href="{{ url_for('admin_dashboard') }}" style="display: block; text-align: center; margin-top: 15px; color: #888; text-decoration: none;">Cancel</a>
+    </form>
+</div>
+{% endblock %}

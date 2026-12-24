@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart | Ice Cream Delights</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='static.css') }}">
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body class="page-animate page-cart">
+
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            <h1 class="header__title"> 🍦Ice cream <span>Delights</span></h1>
+        </div>
+        <nav>
+            <ul class="header__menus">
+                <li><a href="{{ url_for('index') }}">Home</a></li>
+                <li><a href="{{ url_for('menu') }}">Menu</a></li>
+                <li><a href="{{ url_for('cart') }}" style="color: #FFA955; font-weight: bold;">Cart</a></li>
+                <li><a href="{{ url_for('order') }}">Order</a></li>
+            </ul>
+        </nav>
+    </header>
+    <div class="floating-bg-icons">
+        <i class="fas fa-ice-cream" style="top: 8%; left: 4%; animation-duration: 6s; font-size: 3rem;"></i>
+        <i class="fas fa-ice-cream" style="top: 15%; left: 25%; animation-duration: 7s; font-size: 2.2rem;"></i>
+        <i class="fas fa-ice-cream" style="top: 25%; left: 70%; animation-duration: 8s; font-size: 2.8rem;"></i>
+        <i class="fas fa-ice-cream" style="top: 40%; left: 12%; animation-duration: 6.5s; font-size: 2.5rem;"></i>
+        <i class="fas fa-ice-cream" style="top: 60%; left: 85%; animation-duration: 7.5s; font-size: 3.2rem;"></i>
+        <i class="fas fa-ice-cream" style="bottom: 10%; left: 30%; animation-duration: 9s; font-size: 2.7rem;"></i>
+        <i class="fas fa-ice-cream" style="bottom: 20%; left: 60%; animation-duration: 8.5s; font-size: 2.4rem;"></i>
+        <i class="fas fa-utensils" style="top: 12%; right: 15%; animation-duration: 7.5s; font-size: 2rem;"></i>
+        <i class="fas fa-utensils" style="top: 50%; left: 45%; animation-duration: 8.5s; font-size: 2.2rem;"></i>
+        <i class="fas fa-heart" style="bottom: 15%; left: 8%; animation-duration: 6.5s; font-size: 2.2rem;"></i>
+        <i class="fas fa-heart" style="top: 30%; right: 8%; animation-duration: 7.2s; font-size: 2.5rem;"></i>
+        <i class="fas fa-cookie-bite" style="top: 75%; left: 20%; animation-duration: 8s; font-size: 2.6rem;"></i>
+        <i class="fas fa-cookie-bite" style="top: 20%; left: 45%; animation-duration: 6.8s; font-size: 2.3rem;"></i>
+        <i class="fas fa-mug-hot" style="bottom: 35%; right: 12%; animation-duration: 9s; font-size: 2.4rem;"></i>
+        <i class="fas fa-star" style="top: 45%; right: 30%; animation-duration: 6s; font-size: 2rem;"></i>
+        <i class="fas fa-candy-cane" style="bottom: 8%; right: 35%; animation-duration: 8.2s; font-size: 2.5rem;"></i>
+    </div>
+
+    <div style="max-width: 800px; margin: 30px auto; padding: 20px; background: white; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+        <h2 style="color: #683300; margin-bottom: 20px;"><i class="fas fa-shopping-cart"></i> તમારી શોપિંગ કાર્ટ (Cart Items)</h2>
+
+        <div id="emptyCartMsg" style="text-align: center; padding: 40px; display: none;">
+            <p style="font-size: 1.2rem; color: #666;">તમારી કાર્ટ ખાલી છે!</p>
+            <a href="{{ url_for('menu') }}" style="display: inline-block; margin-top: 15px; background: #FFA955; color: white; padding: 10px 20px; border-radius: 5px; text-decoration: none; font-weight: bold;">મેનૂ જુઓ</a>
+        </div>
+
+        <div id="cartContentBox">
+            <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
+                <thead>
+                    <tr style="background: #f4f4f4; text-align: left; border-bottom: 2px solid #ddd;">
+                        <th style="padding: 12px;">Flavour Name</th>
+                        <th style="padding: 12px;">Price</th>
+                        <th style="padding: 12px;">Qty</th>
+                        <th style="padding: 12px;">Total</th>
+                        <th style="padding: 12px;">Action</th>
+                    </tr>
+                </thead>
+                <tbody id="cartTableBody">
+                    <!-- Javascript વડે આઈટમ્સ લોડ થશે -->
+                </tbody>
+            </table>
+
+            <div style="text-align: right; font-size: 1.3rem; color: #683300; font-weight: bold; margin-bottom: 20px;">
+                Grand Total: ₹<span id="grandTotal">0</span>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <label style="font-weight: bold; color: #683300; display: block; margin-bottom: 8px;">ડિલિવરી સરનામું (Delivery Address):</label>
+                <textarea id="deliveryAddress" rows="3" style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #ccc;" placeholder="તમારું પૂરું સરનામું લખો..." required></textarea>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <label style="font-weight: bold; color: #683300; display: block; margin-bottom: 10px;">Choose Payment Method:</label>
+                <div style="display: flex; gap: 18px; flex-wrap: wrap; align-items: center;">
+                    <label style="display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: #333;">
+                        <input type="radio" name="paymentMethod" value="Razorpay">
+                        Razorpay
+                    </label>
+                    <label style="display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: #333;">
+                        <input type="radio" name="paymentMethod" value="Cash on Delivery">
+                        Cash on Delivery
+                    </label>
+                </div>
+            </div>
+
+            <div style="text-align: center;">
+                <button id="placeOrderBtn" onclick="placeOrder()" style="background: #27ae60; color: white; border: none; padding: 12px 25px; font-size: 1rem; font-weight: bold; border-radius: 6px; cursor: pointer;">
+                    <i class="fas fa-check-circle"></i> Place Order Now
+                </button>
+                <button id="razorpayBtn" onclick="initiateRazorpayPayment()" style="display:none; background: #3399cc; color: white; border: none; padding: 12px 25px; font-size: 1rem; font-weight: bold; border-radius: 6px; cursor: pointer; margin-top: 10px;">
+                    <i class="fas fa-credit-card"></i> Pay with Razorpay
+                </button>
+                
+                <!-- પ્રોગ્રેસ બાર ડિવ -->
+                <div style="max-width: 800px; margin: 20px auto;">
+                    <div id="progressContainer" style="display:none; width:100%; background-color:#f3f3f3; border-radius:8px; overflow:hidden; border:1px solid #ddd;">
+                        <div id="progressBar" style="width:0%; height:22px; background-color:#3399cc; color:white; text-align:center; font-size:12px; font-weight:bold; line-height:22px; transition: width 0.05s linear;">0%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function loadCart() {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            let tbody = document.getElementById('cartTableBody');
+            let emptyMsg = document.getElementById('emptyCartMsg');
+            let contentBox = document.getElementById('cartContentBox');
+            let grandTotalEl = document.getElementById('grandTotal');
+
+            tbody.innerHTML = '';
+
+            if (cart.length === 0) {
+                emptyMsg.style.display = 'block';
+                contentBox.style.display = 'none';
+                return;
+            }
+
+            emptyMsg.style.display = 'none';
+            contentBox.style.display = 'block';
+
+            let grandTotal = 0;
+
+            cart.forEach((item, index) => {
+                let itemTotal = item.price * item.quantity;
+                grandTotal += itemTotal;
+
+                tbody.innerHTML += `
+                    <tr style="border-bottom: 1px solid #eee;">
+                        <td style="padding: 12px; font-weight: 600;">${item.name}</td>
+                        <td style="padding: 12px;">₹${item.price}</td>
+                        <td style="padding: 12px;">${item.quantity}</td>
+                        <td style="padding: 12px; font-weight: bold; color: #27ae60;">₹${itemTotal}</td>
+                        <td style="padding: 12px;">
+                            <button onclick="removeItem(${index})" style="background: #e74c3c; color: white; border: none; padding: 6px 10px; border-radius: 4px; cursor: pointer;">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            grandTotalEl.innerText = grandTotal;
+        }
+
+        async function removeItem(index) {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            cart.splice(index, 1);
+            const response = await fetch("{{ url_for('sync_cart') }}", {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ items: cart })
+            });
+            const data = await response.json();
+            if (response.ok && data.status === 'success') {
+                localStorage.setItem('cart', JSON.stringify(data.cart));
+                loadCart();
+            }
+        }
+
+        function showPaymentButtonByMethod() {
+            const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked')?.value || 'Cash on Delivery';
+            const razorpayBtn = document.getElementById('razorpayBtn');
+            const placeOrderBtn = document.getElementById('placeOrderBtn');
+
+            if (paymentMethod === 'Razorpay') {
+                razorpayBtn.style.display = 'inline-block';
+                placeOrderBtn.style.display = 'none';
+            } else {
+                razorpayBtn.style.display = 'none';
+                placeOrderBtn.style.display = 'inline-block';
+            }
+        }
+
+        document.addEventListener('change', function (event) {
+            if (event.target && event.target.name === 'paymentMethod') {
+                showPaymentButtonByMethod();
+            }
+        });
+
+        async function initiateRazorpayPayment() {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            let address = document.getElementById('deliveryAddress').value.trim();
+            let grandTotal = parseFloat(document.getElementById('grandTotal').innerText);
+
+            if (cart.length === 0) {
+                alert("તમારી કાર્ટ ખાલી છે!");
+                return;
+            }
+
+            if (!address) {
+                alert("મહેરબાની કરીને ડિલિવરી સરનામું દાખલ કરો.");
+                return;
+            }
+
+            // પ્રોગ્રેસ બાર ચાલુ કરો
+            const progContainer = document.getElementById('progressContainer');
+            const progBar = document.getElementById('progressBar');
+            progContainer.style.display = 'block';
+            progBar.style.width = '0%';
+            progBar.innerText = '0%';
+
+            let _cur = 0;
+            const _initialInterval = setInterval(() => {
+                if (_cur >= 40) {
+                    clearInterval(_initialInterval);
+                } else {
+                    _cur += 2;
+                    progBar.style.width = _cur + '%';
+                    progBar.innerText = _cur + '%';
+                }
+            }, 30);
+
+            try {
+                const response = await fetch("{{ url_for('create_razorpay_order') }}", {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ items: cart })
+                });
+
+                const order = await response.json();
+                
+                // પ્રોગ્રેસ 100% કરો
+                progBar.style.width = '100%';
+                progBar.innerText = '100%';
+                setTimeout(() => { progContainer.style.display = 'none'; }, 500);
+
+                if (!order || !order.id) {
+                    alert("Razorpay order create failed. Please try again.");
+                    return;
+                }
+
+                const options = {
+                    key: "{{ razorpay_key_id }}",
+                    amount: order.amount,
+                    currency: "INR",
+                    name: "Ice Cream Delights",
+                    description: "Food & Icecream Order Payment",
+                    order_id: order.id,
+                    handler: function (response) {
+                        const paymentData = {
+                            items: cart,
+                            total_price: grandTotal,
+                            address: address,
+                            payment_method: 'Razorpay',
+                            razorpay_payment_id: response.razorpay_payment_id,
+                            razorpay_order_id: response.razorpay_order_id,
+                            razorpay_signature: response.razorpay_signature
+                        };
+
+                        fetch("{{ url_for('payment_success') }}", {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(paymentData)
+                        })
+                        .then(res => res.json())
+                        .then(data => {
+                            if (data.status === 'success') {
+                                alert("ઓર્ડર સફળતાપૂર્વક થઈ ગયો છે! Payment ID: " + response.razorpay_payment_id);
+                                localStorage.removeItem('cart');
+                                window.location.href = "{{ url_for('order_success') }}?payment_id=" + response.razorpay_payment_id;
+                            } else {
+                                alert("Order save failed: " + (data.message || 'Unknown Error'));
+                            }
+                        })
+                        .catch(err => {
+                            console.error(err);
+                            alert("Order save failed. Please contact support.");
+                        });
+                    },
+                    modal: {
+                        ondismiss: function() {
+                            progContainer.style.display = 'none';
+                        }
+                    },
+                    prefill: {
+                        name: "ગ્રાહકનું નામ",
+                        email: "customer@example.com",
+                        contact: "9876543210"
+                    },
+                    theme: {
+                        color: "#683300"
+                    }
+                };
+
+                const rzp1 = new Razorpay(options);
+                rzp1.open();
+
+            } catch (err) {
+                console.error(err);
+                progContainer.style.display = 'none';
+                alert("સર્વર સાથે કનેક્ટ થવામાં સમસ્યા આવી.");
+            }
+        }
+
+        function placeOrder() {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            let address = document.getElementById('deliveryAddress').value.trim();
+            let grandTotal = parseFloat(document.getElementById('grandTotal').innerText);
+            let paymentMethod = document.querySelector('input[name="paymentMethod"]:checked')?.value || 'Cash on Delivery';
+
+            if (cart.length === 0) {
+                alert("તમારી કાર્ટ ખાલી છે!");
+                return;
+            }
+
+            if (!address) {
+                alert("મહેરબાની કરીને ડિલિવરી સરનામું દાખલ કરો.");
+                return;
+            }
+
+            if (paymentMethod === 'Razorpay') {
+                initiateRazorpayPayment();
+                return;
+            }
+
+            let orderData = {
+                items: cart,
+                total_price: grandTotal,
+                address: address,
+                payment_method: paymentMethod
+            };
+
+            const progContainer = document.getElementById('progressContainer');
+            const progBar = document.getElementById('progressBar');
+            progContainer.style.display = 'block';
+            progBar.style.width = '0%';
+            progBar.innerText = '0%';
+
+            let _cur = 0;
+            const _initialInterval = setInterval(() => {
+                if (_cur >= 30) {
+                    clearInterval(_initialInterval);
+                } else {
+                    _cur += 1;
+                    progBar.style.width = _cur + '%';
+                    progBar.innerText = _cur + '%';
+                }
+            }, 40);
+
+            fetch("{{ url_for('place_order') }}", {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(orderData)
+            })
+                .then(res => res.json())
+                .then(data => {
+                    const ensureDone = () => {
+                        const methodText = data.payment_method || paymentMethod;
+                        alert("તમારો ઓર્ડર સફળતાપૂર્વક પ્લેસ થઈ ગયો છે! \nPayment Method: " + methodText);
+                        localStorage.removeItem('cart');
+                        window.location.href = "{{ url_for('my_orders') }}";
+                    };
+
+                    if (data.success) {
+                        const bar = document.getElementById('progressBar');
+                        if (bar && parseInt(bar.style.width) >= 100) {
+                            ensureDone();
+                        } else {
+                            let current = parseInt(bar.style.width) || 0;
+                            const accel = setInterval(() => {
+                                if (current >= 100) {
+                                    clearInterval(accel);
+                                    ensureDone();
+                                } else {
+                                    current += 5;
+                                    bar.style.width = current + '%';
+                                    bar.innerText = current + '%';
+                                }
+                            }, 30);
+                        }
+                    } else {
+                        alert("ઓર્ડર પ્લેસ કરવામાં ભૂલ આવી: " + (data.error || "Unknown Error"));
+                        document.getElementById('progressContainer').style.display = 'none';
+                        document.getElementById('progressBar').style.width = '0%';
+                        document.getElementById('progressBar').innerText = '0%';
+                    }
+                })
+                .catch(err => {
+                    console.error(err);
+                    alert("સર્વર સાથે કનેક્ટ થવામાં સમસ્યા આવી.");
+                    document.getElementById('progressContainer').style.display = 'none';
+                    document.getElementById('progressBar').style.width = '0%';
+                    document.getElementById('progressBar').innerText = '0%';
+                });
+        }
+
+        window.onload = loadCart;
+    </script>
+{% include '_footer.html' %}
+</body>
+</html>

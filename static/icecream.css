@@ -1,0 +1,321 @@
+/* ૧. બેઝિક રીસેટ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: #fffaf5;
+    padding-bottom: 50px;
+}
+
+/* ૨. મેનુ સેક્શન ગ્રીડ */
+.section-menus {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+    gap: 20px;
+    padding: 40px 5%;
+    justify-items: center;
+}
+
+/* ૩. મેનુ કાર્ડ સ્ટાઇલ */
+.section-menus__cards {
+    background: white;
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    min-height: 160px;
+    border: 2px solid #FFCFA2;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px;
+    transition: 0.3s;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+}
+
+.section-menus__cards:hover {
+    transform: scale(1.02);
+    border-color: #FFA955;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.05);
+}
+
+/* ૨. હેડર (Navigation) */
+.header {
+    background: rgba(255, 255, 255, 0.95);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 8%;
+    height: 80px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header__title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #FFA955;
+}
+
+.header__title span {
+    color: #683300;
+}
+
+.header__menus {
+    display: flex;
+    gap: 20px;
+    font-size: 15px;
+}
+
+.header__menus li a {
+    color: #683300;
+    font-weight: 600;
+    transition: 0.3s;
+    padding: 6px 12px;
+    border-radius: 4px;
+}
+
+.header__menus li a:hover, .header__menus li a.active {
+    color: white;
+    background: #FFA955;
+}
+
+
+
+
+.modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.75);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background: #fff;
+            padding: 20px;
+            border-radius: 12px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+        .modal-close {
+            position: absolute;
+            top: 10px; right: 15px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #683300;
+            font-weight: bold;
+        }
+        .main-modal-img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+        .thumbnails-container {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            overflow-x: auto;
+            padding-bottom: 5px;
+        }
+        .thumb-img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 6px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.2s ease;
+        }
+        .thumb-img.active, .thumb-img:hover {
+            border-color: #FFA955;
+            transform: scale(1.05);
+        }
+        .section-menus__card-image {
+            cursor: pointer;
+        }
+
+        /* 📝 Product Card Description Style */
+        .item-description {
+            color: #666;
+            font-size: 0.9rem;
+            margin: 8px 0 12px 0;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2; /* કાર્ડ મોટું ન થાય એટલા માટે મહત્તમ ૨ લાઈન જ દેખાશે */
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+/* ૪. કાર્ડની ડાબી બાજુ (ટેક્સ્ટ) */
+.menu-left {
+    border-left: 5px solid #FFA955;
+    padding-left: 15px;
+    flex: 1;
+}
+
+.name {
+    font-size: 22px;
+    color: #683300;
+    margin-bottom: 5px;
+}
+
+.price {
+    font-size: 18px;
+    font-weight: bold;
+    color: #FFA955;
+}
+
+/* ૫. ક્વોન્ટિટી ઇનપુટ */
+.qty-box {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #666;
+}
+
+.qty {
+    width: 50px;
+    padding: 3px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    text-align: center;
+}
+
+/* ૬. સિલેક્ટ બટન સ્ટાઇલ */
+.btn-select {
+    background-color: #FFA955;
+    color: #683300;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: 0.3s;
+}
+
+.btn-select:hover {
+    background-color: #683300;
+    color: #ffffff;
+}
+
+/* ૭. કાર્ડની જમણી બાજુ (ઈમેજ) */
+.section-menus__card-image {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-left: 15px;
+}
+
+/* ૮. ઓર્ડર કાર્ટ સેક્શન (Selected Items Table Box) */
+.cart-section-container {
+    max-width: 900px;
+    margin: 40px auto 20px auto;
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    border: 2px solid #FFCFA2;
+    display: none; /* Select કર્યા વિના નહિ દેખાય */
+}
+
+.cart-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.cart-table th {
+    background-color: #683300;
+    color: white;
+    padding: 12px;
+    text-align: left;
+}
+
+.cart-table td {
+    padding: 12px;
+    border-bottom: 1px solid #ffe3cb;
+    color: #683300;
+}
+
+/* ૯. એડ્રેસ બોક્સ */
+.address-box {
+    margin-top: 20px;
+    text-align: left;
+}
+
+.address-box textarea {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 2px solid #FFCFA2;
+    box-sizing: border-box;
+    margin-top: 5px;
+    font-family: inherit;
+    outline: none;
+}
+
+/* ૧૦. બટન્સ (Confirm & Remove) */
+.btn-confirm-order {
+    background: #27ae60;
+    color: white;
+    padding: 12px 35px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-top: 15px;
+    transition: 0.3s;
+}
+
+.btn-confirm-order:hover {
+    background: #219150;
+}
+
+.btn-remove {
+    background: #e74c3c;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* ૧૧. મોબાઈલ માટે (Responsive Design) */
+@media (max-width: 500px) {
+    .section-menus__cards {
+        height: auto;
+        flex-direction: column-reverse;
+        text-align: center;
+    }
+    .menu-left {
+        border-left: none;
+        border-top: 3px solid #FFA955;
+        padding-top: 10px;
+        padding-left: 0;
+        width: 100%;
+    }
+    .section-menus__card-image {
+        margin: 0 0 10px 0;
+        width: 100%;
+        height: 150px;
+    }
+    .cart-section-container {
+        width: 95%;
+        padding: 15px;
+    }
+}

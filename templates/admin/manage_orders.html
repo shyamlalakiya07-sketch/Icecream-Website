@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Order Management</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f9f9f9; padding: 20px; }
+        .container { max-width: 900px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h2 { color: #683300; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 10px; border-bottom: 1px solid #ddd; text-align: left; }
+        th { background: #fff7f0; color: #683300; }
+        .btn { padding: 5px 10px; border-radius: 4px; text-decoration: none; font-size: 12px; font-weight: bold; color: white; }
+        .btn-confirm { background: #27ae60; }
+        .btn-delete { background: #e74c3c; }
+        .btn-back { display: inline-block; margin-top: 20px; background: #683300; color: white; padding: 8px 15px; border-radius: 5px; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>🛍️ Online Orders Management</h2>
+        <table>
+            <tr>
+                <th>Order ID</th>
+                <th>User Name</th>
+                <th>Items / Details</th>
+                <th>Total Price</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+            {% if orders %}
+                {% for o in orders %}
+                <tr>
+                    <td>#{{ o.id }}</td>
+                    <td>{{ o.username if o.username else 'Guest' }}</td>
+                    <td>{{ o.items_json if o.items_json else 'N/A' }}</td>
+                    <td>₹{{ o.total_price }}</td>
+                    <td><strong>{{ o.status if o.status else 'Pending' }}</strong></td>
+                    <td>
+                        {% if o.status != 'Confirmed' %}
+                            <a href="{{ url_for('confirm_order', id=o.id) }}" class="btn btn-confirm">Confirm</a>
+                        {% endif %}
+                        <a href="{{ url_for('delete_user_order', id=o.id) }}" class="btn btn-delete" onclick="return confirm('ડિલીટ કરવું છે?')">Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            {% else %}
+                <tr><td colspan="6" style="text-align: center; color: #888;">કોઈ ઑનલાઇન ઑર્ડર નથી.</td></tr>
+            {% endif %}
+        </table>
+        <a href="{{ url_for('admin_dashboard') }}" class="btn-back">← Back to Dashboard</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<footer style="background: #2d170d; color: #fff; margin-top: 56px; padding: 48px 24px 18px; font-family: 'Segoe UI', Arial, sans-serif;">
+    <div style="max-width: 1180px; margin: 0 auto;">
+        <div style="display: grid; grid-template-columns: minmax(220px, 1.5fr) repeat(3, minmax(140px, 1fr)); gap: 34px; padding-bottom: 34px;">
+            <div>
+                <div style="font-size: 1.45rem; font-weight: 700; color: #fff; margin-bottom: 12px;">🍦 Ice Cream <span style="color: #ffa955;">Delights</span></div>
+                <p style="max-width: 290px; margin: 0; color: #e9cdb7; line-height: 1.7;">Handcrafted flavours, fresh ingredients and sweet moments made for every occasion.</p>
+                <div style="display: flex; gap: 10px; margin-top: 20px;">
+                    <a href="#" aria-label="Instagram" style="width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid #8e6249; border-radius: 50%; color: #ffa955; text-decoration: none;"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="Facebook" style="width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid #8e6249; border-radius: 50%; color: #ffa955; text-decoration: none;"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="WhatsApp" style="width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid #8e6249; border-radius: 50%; color: #ffa955; text-decoration: none;"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div>
+                <h3 style="margin: 0 0 15px; color: #ffa955; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 1px;">Explore</h3>
+                <a href="{{ url_for('index') }}" style="display: block; color: #f8e8dc; text-decoration: none; margin: 10px 0;">Home</a>
+                <a href="{{ url_for('menu') }}" style="display: block; color: #f8e8dc; text-decoration: none; margin: 10px 0;">Our Menu</a>
+                <a href="{{ url_for('explore') }}" style="display: block; color: #f8e8dc; text-decoration: none; margin: 10px 0;">Special Offers</a>
+            </div>
+            <div>
+                <h3 style="margin: 0 0 15px; color: #ffa955; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 1px;">Company</h3>
+                <a href="{{ url_for('about') }}" style="display: block; color: #f8e8dc; text-decoration: none; margin: 10px 0;">About Us</a>
+                <a href="{{ url_for('contact') }}" style="display: block; color: #f8e8dc; text-decoration: none; margin: 10px 0;">Contact</a>
+                <a href="{{ url_for('book_table') }}" style="display: block; color: #f8e8dc; text-decoration: none; margin: 10px 0;">Book a Table</a>
+            </div>
+            <div>
+                <h3 style="margin: 0 0 15px; color: #ffa955; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 1px;">Visit Us</h3>
+                <p style="margin: 10px 0; color: #f8e8dc; line-height: 1.6;"><i class="fas fa-map-marker-alt" style="color: #ffa955; width: 20px;"></i> Your favourite neighbourhood</p>
+                <p style="margin: 10px 0; color: #f8e8dc;"><i class="fas fa-clock" style="color: #ffa955; width: 20px;"></i> Open daily, 10 AM - 11 PM</p>
+                <p style="margin: 10px 0; color: #f8e8dc;"><i class="fas fa-phone" style="color: #ffa955; width: 20px;"></i> +91 98765 43210</p>
+            </div>
+        </div>
+        <div style="border-top: 1px solid #5a3828; padding-top: 16px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; color: #c9a996; font-size: 0.82rem;">
+            <span>© 2026 Ice Cream Delights. All rights reserved.</span>
+            <span>Made with <span style="color: #ff8d8d;">♥</span> for ice cream lovers</span>
+        </div>
+    </div>
+</footer>

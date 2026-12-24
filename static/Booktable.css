@@ -1,0 +1,187 @@
+/* --- Universal Styles --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    list-style: none;
+    text-decoration: none;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: #fff7f0; /* Maruti Theme Light Background */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ૨. હેડર (Navigation) */
+.header {
+    background: rgba(255, 255, 255, 0.95); /* થોડું પારદર્શક સફેદ */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 8%;
+    height: 80px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header__title {
+    font-size: 24px; /* લોગોની સાઈઝ પ્રોપર કરી */
+    font-weight: 700;
+    color: #FFA955;
+}
+
+.header__title span {
+    color: #683300;
+}
+
+.header__menus {
+    display: flex;
+    gap: 20px;
+    font-size: 15px;
+}
+
+.header__menus li a {
+    color: #683300;
+    font-weight: 600;
+    transition: 0.3s;
+    padding: 6px 12px;
+    border-radius: 4px;
+}
+
+/* માઉસ ઉપર લઈ જવાથી અને એક્ટિવ પેજ પર બેકગ્રાઉન્ડ ઇફેક્ટ આવશે */
+.header__menus li a:hover, .header__menus li a.active {
+    color: white;
+    background: #FFA955;
+}
+
+
+/* --- BOOKING SECTION --- */
+.section-menu {
+    padding-top: 130px; /* Header ની નીચે જગ્યા રાખવા માટે */
+    padding-bottom: 50px;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 32px;
+    color: #683300;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+}
+
+/* --- THE BOOKING CARD --- */
+.book-box {
+    max-width: 450px;
+    margin: 0 auto;
+    background: white;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 15px 35px rgba(104, 51, 0, 0.1);
+    border: 1px solid #FFCFA2;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* --- INPUTS & SELECTS --- */
+.book-box input, 
+.book-box select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1.5px solid #eee;
+    border-radius: 8px;
+    font-size: 16px;
+    outline: none;
+    transition: 0.3s;
+    background: #fafafa;
+}
+
+.book-box input:focus, 
+.book-box select:focus {
+    border-color: #FFA955;
+    background-color: #fffdfb;
+    box-shadow: 0 0 5px rgba(255, 169, 85, 0.2);
+}
+
+/* --- BUTTON STYLING --- */
+.book-box button {
+    width: 100%;
+    background: #683300;
+    color: white;
+    border: none;
+    padding: 14px;
+    font-size: 18px;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 10px;
+}
+
+.book-box button:hover {
+    background: #FFA955;
+    transform: translateY(-2px);
+}
+
+/* --- SUCCESS / CHECKOUT PAGE --- */
+#successPage {
+    margin-top: 130px;
+    background: white;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    text-align: center;
+    border-top: 6px solid #4CAF50; /* Green Top Border for Success */
+}
+
+#successPage h1 {
+    color: #2e7d32;
+    margin-bottom: 20px;
+}
+
+#successPage p {
+    font-size: 18px;
+    margin: 12px 0;
+    color: #333;
+    border-bottom: 1px dashed #ddd;
+    padding-bottom: 8px;
+}
+
+#successPage span {
+    font-weight: bold;
+    color: #683300;
+}
+
+/* --- SUCCESS PAGE BUTTONS --- */
+.confirm-btn {
+    background: #2e7d32 !important; /* Green */
+    margin-bottom: 10px;
+}
+
+.cancel-btn {
+    background: #d32f2f !important; /* Red */
+}
+
+/* --- RESPONSIVE DESIGN --- */
+@media (max-width: 768px) {
+    .header__menus {
+        display: none; /* Mobile માં મેનુ છુપાવવા માટે */
+    }
+    
+    .book-box {
+        width: 90%;
+        padding: 25px;
+    }
+
+    .section-title {
+        font-size: 26px;
+    }
+}

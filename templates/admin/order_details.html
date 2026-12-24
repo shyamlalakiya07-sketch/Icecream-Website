@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Details | Admin</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='Booktable.css') }}">
+    <style>
+        .details-container {
+            max-width: 600px;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-top: 5px solid #683300;
+        }
+        h2 { color: #683300; margin-bottom: 20px; border-bottom: 2px solid #fff7f0; padding-bottom: 10px; }
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #f1f1f1;
+            font-size: 15px;
+        }
+        .detail-row span:first-child { font-weight: bold; color: #555; }
+        .btn-back {
+            display: inline-block;
+            margin-top: 20px;
+            background: #683300;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .btn-confirm-big {
+            display: inline-block;
+            margin-top: 20px;
+            background: #27ae60;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body style="background-color: #f9f9f9;">
+
+    <div class="details-container">
+        <h2><i class="fas fa-file-invoice"></i> Order Details #{{ order.id }}</h2>
+        
+        <div class="detail-row">
+            <span>User / Customer:</span>
+            <span>{{ order.name if order.name else 'N/A' }}</span>
+        </div>
+        <div class="detail-row">
+            <span>Order Type:</span>
+            <span>{{ 'Table Booking' if order.table_no and order.table_no|string|lower not in ['', 'none', 'online', '0', 'null'] else 'Online Food Order' }}</span>
+        </div>
+        <div class="detail-row">
+            <span>Table Number:</span>
+            <span>{{ order.table_no if order.table_no else 'N/A' }}</span>
+        </div>
+        <div class="detail-row">
+            <span>Items / Description:</span>
+            <span id="order-items" style="text-align: right; white-space: pre-line;">Loading...</span>
+        </div>
+        <div class="detail-row">
+            <span>Total Price:</span>
+            <span style="color: #27ae60; font-weight: bold;">₹{{ "%.2f"|format(order.total_price|float) if order.total_price else "0.00" }}</span>
+        </div>
+        <div class="detail-row">
+            <span>Current Status:</span>
+            <span style="color: {% if order.status == 'Confirmed' %}green{% elif order.status == 'Refunded' %}#c0392b{% else %}orange{% endif %}; font-weight: bold;">
+                {{ order.status if order.status else 'Pending' }}
+            </span>
+        </div>
+
+        <div style="margin-top: 20px;">
+            <a href="{{ url_for('order_history') }}" class="btn-back"><i class="fas fa-arrow-left"></i> Back to Orders</a>
+            
+            {% if order.status != 'Confirmed' %}
+                <a href="{{ url_for('confirm_order', order_id=order.id) }}" class="btn-confirm-big"><i class="fas fa-check"></i> Confirm Order</a>
+            {% endif %}
+        </div>
+    </div>
+
+</body>
+<script>
+const itemsTarget = document.getElementById('order-items');
+try {
+    const parsed = JSON.parse({{ (order.items_json or '[]')|tojson }});
+    const items = Array.isArray(parsed)
+        ? parsed
+        : (Array.isArray(parsed.order_items)
+            ? parsed.order_items
+            : (Array.isArray(parsed.items) ? parsed.items : [parsed]));
+    itemsTarget.innerHTML = items.map(item => {
+        const name = item.name || item.item || item.type || 'Item';
+        const quantity = item.qty ?? item.quantity ?? 1;
+        const total = item.total ?? item.price ?? 0;
+        return `${name} (x${quantity}) - ₹${Number(total).toFixed(2)}`;
+    }).join('<br>') || 'N/A';
+} catch (error) {
+    itemsTarget.textContent = 'N/A';
+}
+</script>
+</html>

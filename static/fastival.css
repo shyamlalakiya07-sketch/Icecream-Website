@@ -1,0 +1,153 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: #fffaf0; /* Light festive cream color */
+}
+
+/* Header Styling */
+.fest-header {
+    background: linear-gradient(135deg, #ff512f 0%, #f09819 100%);
+    color: white;
+    text-align: center;
+    padding: 60px 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.fest-header h1 {
+    font-size: 38px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.fest-header p {
+    font-size: 18px;
+    opacity: 0.9;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 20px;
+    color: white;
+    text-decoration: none;
+    border: 1px solid white;
+    padding: 8px 20px;
+    border-radius: 30px;
+    transition: 0.3s;
+}
+
+.back-link:hover {
+    background: white;
+    color: #ff512f;
+}
+
+/* Container & Cards */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 50px auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.card {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease;
+    border: 1px solid #ffe0b2;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    border-color: #f09819;
+}
+
+.badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: #4CAF50;
+    color: white;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.card h2 {
+    color: #683300;
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.price {
+    font-size: 28px;
+    color: #d32f2f;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.price span {
+    font-size: 18px;
+    text-decoration: line-through;
+    color: #888;
+    margin-left: 10px;
+}
+
+/* List Styling */
+ul {
+    list-style: none;
+    text-align: left;
+    margin-bottom: 25px;
+}
+
+ul li {
+    padding: 8px 0;
+    color: #444;
+    font-size: 15px;
+}
+
+ul li::before {
+    content: "✦ ";
+    color: #f09819;
+    font-weight: bold;
+}
+
+/* Offer Tag */
+.offer-tag {
+    background: #fff3e0;
+    color: #e65100;
+    padding: 10px;
+    border-radius: 10px;
+    font-weight: bold;
+    border: 1px dashed #e65100;
+    margin-bottom: 20px;
+}
+
+/* Button */
+.order-btn {
+    background: linear-gradient(to right, #ff512f, #dd2476);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    transition: 0.3s;
+}
+
+.order-btn:hover {
+    box-shadow: 0 5px 15px rgba(221, 36, 118, 0.4);
+    opacity: 0.9;
+}

@@ -1,0 +1,171 @@
+/* --- Google Fonts --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+/* --- મૂળભૂત સેટિંગ્સ --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #fff7f0; /* આછો કેસરી/સફેદ બેકગ્રાઉન્ડ */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* --- HEADER STYLING --- */
+.header {
+    background-color: white;
+    width: 100%;
+    height: 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 5%;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    position: fixed;
+    top: 0;
+    z-index: 1000;
+}
+
+.header__title {
+    color: #FFA955;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.header__title span {
+    color: #683300;
+}
+
+.header__menus {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+.header__menus li a {
+    text-decoration: none;
+    font-weight: 600;
+    color: #683300;
+    transition: 0.3s;
+}
+
+.header__menus li a:hover {
+    color: #FFA955;
+}
+
+/* --- LOGIN SECTION STYLING --- */
+.login-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-grow: 1;
+    padding-top: 100px; /* Header ની નીચે જગ્યા રાખવા માટે */
+}
+
+.login-card {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 400px;
+    border: 1px solid #FFCFA2;
+    text-align: center;
+}
+
+.login-card h2 {
+    color: #683300;
+    margin-bottom: 25px;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+/* --- FORM GROUP --- */
+.form-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #683300;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #eee;
+    border-radius: 10px;
+    outline: none;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.form-group input:focus {
+    border-color: #FFA955;
+    background-color: #fffdfb;
+}
+
+/* --- BUTTON STYLING --- */
+.login-button {
+    width: 100%;
+    padding: 12px;
+    background: #683300;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 10px;
+}
+
+.login-button:hover {
+    background: #FFA955;
+    transform: translateY(-2px);
+}
+
+/* --- LINKS --- */
+.login-card p {
+    margin-top: 20px;
+    color: #666;
+    font-size: 14px;
+}
+
+.login-card a {
+    color: #FFA955;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.login-card a:hover {
+    text-decoration: underline;
+}
+
+/* --- FLASH MESSAGES (Errors) --- */
+.flash-msg {
+    background-color: #ffebee;
+    color: #c62828;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    border: 1px solid #ffcdd2;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 480px) {
+    .login-card {
+        margin: 0 20px;
+        padding: 30px 20px;
+    }
+}

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Birthday Special Offers | Ice Cream Delights</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='sunday_offers.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="page-animate page-birthday">
+
+    <header>
+        <h1><i class="fas fa-birthday-cake"></i> Birthday Special Offers</h1>
+        <p>તમારા ખાસ દિવસે માણો અદ્ભુત આઈસક્રીમ ટ્રીટ અને બર્થડે ડિસ્કાઉન્ટ્સ!</p>
+        <a href="{{ url_for('index') }}" class="back-btn">← Back to Home</a>
+    </header>
+    <div class="floating-bg-icons">
+        <i class="fas fa-ice-cream" style="top: 8%; left: 4%; animation-duration: 6s; font-size: 3rem;"></i>
+        <i class="fas fa-ice-cream" style="top: 15%; left: 25%; animation-duration: 7s; font-size: 2.2rem;"></i>
+        <i class="fas fa-ice-cream" style="top: 25%; left: 70%; animation-duration: 8s; font-size: 2.8rem;"></i>
+        <i class="fas fa-ice-cream" style="top: 40%; left: 12%; animation-duration: 6.5s; font-size: 2.5rem;"></i>
+        <i class="fas fa-ice-cream" style="top: 60%; left: 85%; animation-duration: 7.5s; font-size: 3.2rem;"></i>
+        <i class="fas fa-ice-cream" style="bottom: 10%; left: 30%; animation-duration: 9s; font-size: 2.7rem;"></i>
+        <i class="fas fa-ice-cream" style="bottom: 20%; left: 60%; animation-duration: 8.5s; font-size: 2.4rem;"></i>
+        <i class="fas fa-utensils" style="top: 12%; right: 15%; animation-duration: 7.5s; font-size: 2rem;"></i>
+        <i class="fas fa-utensils" style="top: 50%; left: 45%; animation-duration: 8.5s; font-size: 2.2rem;"></i>
+        <i class="fas fa-heart" style="bottom: 15%; left: 8%; animation-duration: 6.5s; font-size: 2.2rem;"></i>
+        <i class="fas fa-heart" style="top: 30%; right: 8%; animation-duration: 7.2s; font-size: 2.5rem;"></i>
+        <i class="fas fa-cookie-bite" style="top: 75%; left: 20%; animation-duration: 8s; font-size: 2.6rem;"></i>
+        <i class="fas fa-cookie-bite" style="top: 20%; left: 45%; animation-duration: 6.8s; font-size: 2.3rem;"></i>
+        <i class="fas fa-mug-hot" style="bottom: 35%; right: 12%; animation-duration: 9s; font-size: 2.4rem;"></i>
+        <i class="fas fa-star" style="top: 45%; right: 30%; animation-duration: 6s; font-size: 2rem;"></i>
+        <i class="fas fa-candy-cane" style="bottom: 8%; right: 35%; animation-duration: 8.2s; font-size: 2.5rem;"></i>
+    </div>
+
+    <div class="container">
+        
+        <!-- Birthday Offer 1 -->
+        <div class="card">
+            <h2>Birthday Ice Cream Cake</h2>
+            <div class="price">₹499 Only</div>
+            <ul>
+                <li>500g Premium Ice Cream Cake</li>
+                <li>Flavors: Swiss Choco / Cassatta</li>
+                <li>Customized Birthday Name Plate</li>
+                <li>Sparkling Candle & Cutter Included</li>
+            </ul>
+            <div class="offer">🎁 Free Party Caps & Snow Spray</div>
+            <div class="order-btn">
+                <a href="{{ url_for('order_special', item_name='Birthday Ice Cream Cake', price=499) }}" 
+                   class="btn" onclick="return confirm('શું તમે Birthday Ice Cream Cake ઓર્ડર કરવા માંગો છો?')">
+                   <i class="fas fa-gift"></i> Order Now
+                </a>
+            </div>
+        </div>
+
+        <!-- Birthday Offer 2 -->
+        <div class="card">
+            <h2>Celebration Sundae Bucket</h2>
+            <div class="price">₹299 Only</div>
+            <ul>
+                <li>4 Big Scoops (Mix Flavors)</li>
+                <li>Loaded with Brownie Bits & Nuts</li>
+                <li>Hot Chocolate Fudge Pouring</li>
+                <li>Waffle Cone Chunks</li>
+            </ul>
+            <div class="offer">🎁 Free Extra Scoop for Birthday Person</div>
+            <div class="order-btn">
+                <a href="{{ url_for('order_special', item_name='Celebration Sundae Bucket', price=299) }}" 
+                   class="btn" onclick="return confirm('શું તમે Celebration Sundae Bucket ઓર્ડર કરવા માંગો છો?')">
+                   <i class="fas fa-gift"></i> Order Now
+                </a>
+            </div>
+        </div>
+
+        <!-- Birthday Offer 3 -->
+        <div class="card">
+            <h2>Party Cone & Shake Combo</h2>
+            <div class="price">₹199 Only</div>
+            <ul>
+                <li>1x Monster Thick Shake</li>
+                <li>1x Choco Dip Waffle Cone</li>
+                <li>Choco Chips & Sprinkles</li>
+            </ul>
+            <div class="offer">🎁 Buy 1 Combo Get 1 Free Shake</div>
+            <div class="order-btn">
+                <a href="{{ url_for('order_special', item_name='Party Cone & Shake Combo', price=199) }}" 
+                   class="btn" onclick="return confirm('શું તમે Party Cone & Shake Combo ઓર્ડર કરવા માંગો છો?')">
+                   <i class="fas fa-gift"></i> Order Now
+                </a>
+            </div>
+        </div>
+
+        <!-- Birthday Offer 4 -->
+        <div class="card">
+            <h2>Royal Family Celebration Pack</h2>
+            <div class="price">₹599 Only</div>
+            <ul>
+                <li>2x 1-Litre Family Ice Cream Tubs</li>
+                <li>Assorted Dessert Cups (4 Pcs)</li>
+                <li>Crispy Waffle Cones (8 Pcs)</li>
+            </ul>
+            <div class="offer">🎁 Flat 20% OFF on Birthday Booking</div>
+            <div class="order-btn">
+                <a href="{{ url_for('order_special', item_name='Royal Family Celebration Pack', price=599) }}" 
+                   class="btn" onclick="return confirm('શું તમે Royal Family Celebration Pack ઓર્ડર કરવા માંગો છો?')">
+                   <i class="fas fa-gift"></i> Order Now
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+    {% include '_footer.html' %}
+
+</body>
+</html>

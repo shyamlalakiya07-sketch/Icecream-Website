@@ -1,0 +1,113 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> /Contents 7 0 R >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> /Contents 8 0 R >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+7 0 obj
+<< /Length 2721 >>
+stream
+BT
+/F2 12 Tf 1 0 0 1 54 752 Tm (1. Live Order Tracking) Tj
+/F1 10.5 Tf 1 0 0 1 54 736 Tm (Customers can follow an order from received to preparing, out for delivery, and) Tj
+/F1 10.5 Tf 1 0 0 1 54 723 Tm (delivered.) Tj
+/F2 12 Tf 1 0 0 1 54 706 Tm (2. Coupons and Discount Codes) Tj
+/F1 10.5 Tf 1 0 0 1 54 690 Tm (Customers apply a code at checkout; admins configure discounts, validity dates, and) Tj
+/F1 10.5 Tf 1 0 0 1 54 677 Tm (rules.) Tj
+/F2 12 Tf 1 0 0 1 54 660 Tm (3. Favorites / Wishlist) Tj
+/F1 10.5 Tf 1 0 0 1 54 644 Tm (Customers save favorite items and quickly find them for a future order.) Tj
+/F2 12 Tf 1 0 0 1 54 627 Tm (4. Ratings and Reviews) Tj
+/F1 10.5 Tf 1 0 0 1 54 611 Tm (Customers rate products and service after an order, helping others choose.) Tj
+/F2 12 Tf 1 0 0 1 54 594 Tm (5. Inventory and Availability) Tj
+/F1 10.5 Tf 1 0 0 1 54 578 Tm (Admins track stock; unavailable products cannot be ordered and low stock is flagged.) Tj
+/F2 12 Tf 1 0 0 1 54 561 Tm (6. Choose a Delivery Time) Tj
+/F1 10.5 Tf 1 0 0 1 54 545 Tm (Customers select a convenient delivery slot so the shop can plan orders.) Tj
+/F2 12 Tf 1 0 0 1 54 528 Tm (7. Loyalty Points) Tj
+/F1 10.5 Tf 1 0 0 1 54 512 Tm (Customers earn points on purchases and redeem them later for discounts.) Tj
+/F2 12 Tf 1 0 0 1 54 495 Tm (8. Ingredient and Allergy Details) Tj
+/F1 10.5 Tf 1 0 0 1 54 479 Tm (Show ingredients and allergens such as dairy, nuts, and gluten for safer choices.) Tj
+/F2 12 Tf 1 0 0 1 54 462 Tm (9. Order Notifications) Tj
+/F1 10.5 Tf 1 0 0 1 54 446 Tm (Send email or SMS updates when an order is confirmed or its status changes.) Tj
+/F2 12 Tf 1 0 0 1 54 429 Tm (10. Menu Search and Filters) Tj
+/F1 10.5 Tf 1 0 0 1 54 413 Tm (Find products by name, category, price, or options such as vegan and sugar-free.) Tj
+/F2 12 Tf 1 0 0 1 54 396 Tm (11. Reorder Previous Purchases) Tj
+/F1 10.5 Tf 1 0 0 1 54 380 Tm (Customers add a past order to the cart again without selecting every item.) Tj
+/F2 12 Tf 1 0 0 1 54 363 Tm (12. Saved Delivery Addresses) Tj
+/F1 10.5 Tf 1 0 0 1 54 347 Tm (Customers securely save and choose between home, work, or other delivery addresses.) Tj
+/F2 12 Tf 1 0 0 1 54 330 Tm (13. Delivery Area and Fee Checker) Tj
+/F1 10.5 Tf 1 0 0 1 54 314 Tm (Customers check whether delivery is available at their address and see the fee.) Tj
+/F2 12 Tf 1 0 0 1 54 297 Tm (14. Pickup Option) Tj
+/F1 10.5 Tf 1 0 0 1 54 281 Tm (Customers order online and choose a pickup time instead of delivery.) Tj
+/F2 12 Tf 1 0 0 1 54 264 Tm (15. Customize Desserts) Tj
+/F1 10.5 Tf 1 0 0 1 54 248 Tm (Customers choose toppings, sizes, add-ons, or flavors before adding a dessert to the) Tj
+/F1 10.5 Tf 1 0 0 1 54 235 Tm (cart.) Tj
+ET
+endstream
+endobj
+8 0 obj
+<< /Length 2564 >>
+stream
+BT
+/F2 12 Tf 1 0 0 1 54 752 Tm (16. Gift Cards) Tj
+/F1 10.5 Tf 1 0 0 1 54 736 Tm (Customers buy or redeem gift cards as a convenient present or payment option.) Tj
+/F2 12 Tf 1 0 0 1 54 719 Tm (17. QR Code Table Ordering) Tj
+/F1 10.5 Tf 1 0 0 1 54 703 Tm (Dine-in customers scan a table QR code to view the menu and place an order.) Tj
+/F2 12 Tf 1 0 0 1 54 686 Tm (18. Downloadable Receipts) Tj
+/F1 10.5 Tf 1 0 0 1 54 670 Tm (Customers download or print a receipt for each completed order.) Tj
+/F2 12 Tf 1 0 0 1 54 653 Tm (19. Customer Support Requests) Tj
+/F1 10.5 Tf 1 0 0 1 54 637 Tm (Customers submit a question or issue and follow its response from their account.) Tj
+/F2 12 Tf 1 0 0 1 54 620 Tm (20. Back-in-Stock Alerts) Tj
+/F1 10.5 Tf 1 0 0 1 54 604 Tm (Customers can request a notification when an unavailable product returns.) Tj
+/F2 12 Tf 1 0 0 1 54 587 Tm (21. Birthday Pre-orders) Tj
+/F1 10.5 Tf 1 0 0 1 54 571 Tm (Customers schedule birthday cakes, dessert packs, or party orders in advance.) Tj
+/F2 12 Tf 1 0 0 1 54 554 Tm (22. Admin Sales Export) Tj
+/F1 10.5 Tf 1 0 0 1 54 538 Tm (Admins download order and sales reports for a selected date range.) Tj
+/F2 12 Tf 1 0 0 1 54 521 Tm (23. Staff Accounts and Permissions) Tj
+/F1 10.5 Tf 1 0 0 1 54 505 Tm (Give staff accounts only the admin tools needed for their work.) Tj
+/F2 12 Tf 1 0 0 1 54 488 Tm (24. Multiple Language Menu) Tj
+/F1 10.5 Tf 1 0 0 1 54 472 Tm (Customers choose a language to read product names and descriptions.) Tj
+/F2 12 Tf 1 0 0 1 54 455 Tm (25. Customer Feedback Form) Tj
+/F1 10.5 Tf 1 0 0 1 54 439 Tm (Collect suggestions about products, delivery, and the overall ordering experience.) Tj
+/F2 12 Tf 1 0 0 1 54 422 Tm (26. Offers and Shop Updates Banner) Tj
+/F1 10.5 Tf 1 0 0 1 54 406 Tm (Admins announce current offers, opening-hour changes, or temporary closures.) Tj
+/F2 12 Tf 1 0 0 1 54 389 Tm (27. Help and FAQ Page) Tj
+/F1 10.5 Tf 1 0 0 1 54 373 Tm (Answer common questions about ordering, payments, delivery, and cancellations.) Tj
+/F2 12 Tf 1 0 0 1 54 356 Tm (28. Abandoned Cart Reminder) Tj
+/F1 10.5 Tf 1 0 0 1 54 340 Tm (With customer consent, remind signed-in customers about items left in their cart.) Tj
+/F2 12 Tf 1 0 0 1 54 323 Tm (29. Delivery Instructions) Tj
+/F1 10.5 Tf 1 0 0 1 54 307 Tm (Customers leave useful notes such as a landmark or contact preference for delivery.) Tj
+/F2 12 Tf 1 0 0 1 54 290 Tm (30. Popular Items and Recommendations) Tj
+/F1 10.5 Tf 1 0 0 1 54 274 Tm (Show bestsellers or related desserts to help customers discover menu items.) Tj
+ET
+endstream
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000127 00000 n 
+0000000263 00000 n 
+0000000399 00000 n 
+0000000496 00000 n 
+0000000598 00000 n 
+0000003371 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R >>
+startxref
+5987
+%%EOF

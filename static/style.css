@@ -1,0 +1,570 @@
+/* ૧. બેઝિક રીસેટ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    text-decoration: none;
+    list-style: none;
+}
+
+body {
+    background: linear-gradient(rgba(255, 250, 245, 0.85), rgba(255, 250, 245, 0.85)), 
+                url("{{ url_for('static', filename='images/bg-main.jpg') }}"); 
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    color: #333;
+    overflow-x: hidden;
+    min-height: 100vh;
+    position: relative;
+}
+
+/* Each public page gets its own restrained entrance motion. */
+body.page-animate {
+    animation-duration: 0.75s;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    animation-fill-mode: both;
+}
+
+body.page-about { --page-content-animation: pageAboutIn; }
+body.page-birthday { --page-content-animation: pageBirthdayIn; }
+body.page-book-table { --page-content-animation: pageBookTableIn; }
+body.page-cart { --page-content-animation: pageCartIn; }
+body.page-cones { --page-content-animation: pageConesIn; }
+body.page-contact { --page-content-animation: pageContactIn; }
+body.page-explore { --page-content-animation: pageExploreIn; }
+body.page-festival { --page-content-animation: pageFestivalIn; }
+body.page-forgot-password { --page-content-animation: pageForgotPasswordIn; }
+body.page-icecream { --page-content-animation: pageIcecreamIn; }
+body.page-lassi { --page-content-animation: pageLassiIn; }
+body.page-login { --page-content-animation: pageLoginIn; }
+body.page-menu { --page-content-animation: pageMenuIn; }
+body.page-milkshakes { --page-content-animation: pageMilkshakesIn; }
+body.page-account { --page-content-animation: pageAccountIn; }
+body.page-orders { --page-content-animation: pageOrdersIn; }
+body.page-order-success { --page-content-animation: pageOrderSuccessIn; }
+body.page-order { --page-content-animation: pageOrderIn; }
+body.page-register { --page-content-animation: pageRegisterIn; }
+body.page-reset-password { --page-content-animation: pageResetPasswordIn; }
+body.page-special-desserts { --page-content-animation: pageSpecialDessertsIn; }
+body.page-sundaes { --page-content-animation: pageSundaesIn; }
+body.page-sunday-offers { --page-content-animation: pageSundayOffersIn; }
+body.page-verify-otp { --page-content-animation: pageVerifyOtpIn; }
+
+@keyframes pageAboutIn { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes pageBirthdayIn { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: scale(1); } }
+@keyframes pageBookTableIn { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes pageCartIn { from { opacity: 0; transform: rotateX(5deg) translateY(18px); } to { opacity: 1; transform: rotateX(0) translateY(0); } }
+@keyframes pageConesIn { from { opacity: 0; transform: translateX(22px) rotate(1deg); } to { opacity: 1; transform: translateX(0) rotate(0); } }
+@keyframes pageContactIn { from { opacity: 0; transform: skewY(1deg) translateY(14px); } to { opacity: 1; transform: skewY(0) translateY(0); } }
+@keyframes pageExploreIn { from { opacity: 0; transform: scale(1.02) translateY(10px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+@keyframes pageFestivalIn { from { opacity: 0; transform: translateY(-20px) rotate(-0.5deg); } to { opacity: 1; transform: translateY(0) rotate(0); } }
+@keyframes pageForgotPasswordIn { from { opacity: 0; transform: translateX(-16px) rotateY(-4deg); } to { opacity: 1; transform: translateX(0) rotateY(0); } }
+@keyframes pageIcecreamIn { from { opacity: 0; transform: translateY(20px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes pageLassiIn { from { opacity: 0; transform: translateX(18px) skewX(-1deg); } to { opacity: 1; transform: translateX(0) skewX(0); } }
+@keyframes pageLoginIn { from { opacity: 0; transform: perspective(700px) rotateY(-7deg); } to { opacity: 1; transform: perspective(700px) rotateY(0); } }
+@keyframes pageMenuIn { from { opacity: 0; transform: translateY(12px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes pageMilkshakesIn { from { opacity: 0; transform: rotate(0.7deg) translateY(16px); } to { opacity: 1; transform: rotate(0) translateY(0); } }
+@keyframes pageAccountIn { from { opacity: 0; transform: translateX(-18px) scale(0.99); } to { opacity: 1; transform: translateX(0) scale(1); } }
+@keyframes pageOrdersIn { from { opacity: 0; transform: translateY(24px) rotateX(-3deg); } to { opacity: 1; transform: translateY(0) rotateX(0); } }
+@keyframes pageOrderSuccessIn { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: scale(1); } }
+@keyframes pageOrderIn { from { opacity: 0; transform: translateX(14px) translateY(12px); } to { opacity: 1; transform: translateX(0) translateY(0); } }
+@keyframes pageRegisterIn { from { opacity: 0; transform: translateY(18px) rotate(0.4deg); } to { opacity: 1; transform: translateY(0) rotate(0); } }
+@keyframes pageResetPasswordIn { from { opacity: 0; transform: perspective(700px) rotateX(5deg); } to { opacity: 1; transform: perspective(700px) rotateX(0); } }
+@keyframes pageSpecialDessertsIn { from { opacity: 0; transform: translateX(-20px) translateY(8px); } to { opacity: 1; transform: translateX(0) translateY(0); } }
+@keyframes pageSundaesIn { from { opacity: 0; transform: scale(0.98) rotate(-0.4deg); } to { opacity: 1; transform: scale(1) rotate(0); } }
+@keyframes pageSundayOffersIn { from { opacity: 0; transform: translateY(-14px) scale(1.01); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes pageVerifyOtpIn { from { opacity: 0; transform: translateX(12px) rotateY(4deg); } to { opacity: 1; transform: translateX(0) rotateY(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+    body.page-animate { animation: none; }
+}
+
+/* Keep the page shell quiet and let the content arrive in a controlled rhythm. */
+body.page-animate {
+    animation-name: pageShellIn !important;
+    animation-duration: 0.55s;
+    animation-timing-function: ease-out;
+}
+
+body.page-animate > header,
+body.page-animate > main,
+body.page-animate > section,
+body.page-animate > .container,
+body.page-animate > .card,
+body.page-animate > form {
+    animation-name: var(--page-content-animation, pageContentIn);
+    animation-duration: 0.65s;
+    animation-delay: 0.08s;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    animation-fill-mode: both;
+}
+
+body.page-animate > header {
+    animation-delay: 0.04s;
+}
+
+body.page-animate > section,
+body.page-animate > main,
+body.page-animate > .container {
+    animation-delay: 0.14s;
+}
+
+body.page-animate > .card,
+body.page-animate > form {
+    animation-delay: 0.2s;
+}
+
+@keyframes pageShellIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes pageContentIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.page-animate > header,
+    body.page-animate > main,
+    body.page-animate > section,
+    body.page-animate > .container,
+    body.page-animate > .card,
+    body.page-animate > form {
+        animation: none;
+    }
+}
+
+/* Opening welcome screen for the public home page. */
+.welcome-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    color: #fff;
+    text-align: center;
+    background: linear-gradient(135deg, rgba(45, 23, 13, 0.98), rgba(104, 51, 0, 0.96));
+    animation: welcomeScreenIn 0.7s ease both;
+}
+
+.welcome-screen::before,
+.welcome-screen::after {
+    position: absolute;
+    content: '';
+    border: 1px solid rgba(255, 169, 85, 0.28);
+    border-radius: 50%;
+}
+
+.welcome-screen::before {
+    width: min(68vw, 620px);
+    aspect-ratio: 1;
+}
+
+.welcome-screen::after {
+    width: min(48vw, 440px);
+    aspect-ratio: 1;
+}
+
+.welcome-screen__content {
+    position: relative;
+    z-index: 1;
+    max-width: 720px;
+}
+
+.welcome-screen__icon {
+    margin-bottom: 16px;
+    font-size: clamp(3rem, 8vw, 5.5rem);
+    animation: welcomeIconFloat 2.4s ease-in-out infinite;
+}
+
+.welcome-screen__eyebrow {
+    margin-bottom: 8px;
+    color: #ffa955;
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.welcome-screen h1 {
+    color: #fff;
+    font-size: clamp(2.7rem, 7vw, 5.8rem);
+    line-height: 1.05;
+}
+
+.welcome-screen__tagline {
+    margin: 18px 0 30px;
+    color: #f7ddca;
+    font-size: clamp(1rem, 2vw, 1.25rem);
+}
+
+.welcome-screen__button {
+    border: 0;
+    border-radius: 999px;
+    padding: 13px 23px;
+    color: #683300;
+    background: #ffa955;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.welcome-screen__button:hover {
+    background: #ffc37d;
+    transform: translateY(-2px);
+}
+
+.welcome-screen--hidden {
+    animation: welcomeScreenOut 0.65s ease forwards;
+    pointer-events: none;
+}
+
+@keyframes welcomeScreenIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes welcomeScreenOut {
+    from { opacity: 1; visibility: visible; }
+    to { opacity: 0; visibility: hidden; }
+}
+
+@keyframes welcomeIconFloat {
+    0%, 100% { transform: translateY(0) rotate(-4deg); }
+    50% { transform: translateY(-10px) rotate(4deg); }
+}
+
+/* --- બેકગ્રાઉન્ડ ફ્લોટિંગ આઇકન્સ (અહીં નવો કોડ એડ કર્યો છે) --- */
+.floating-bg-icons {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.floating-bg-icons i {
+    position: absolute;
+    color: rgba(255, 169, 85, 0.55); /* આઇકનનો લાઈટ ઓરેન્જ કલર */
+    font-size: 2.5rem;
+    animation-name: floatIcons;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+    animation-fill-mode: both;
+    text-shadow: 0 0 12px rgba(255, 224, 197, 0.35);
+    opacity: 0.8;
+}
+
+.floating-bg-icons i:hover {
+    animation-play-state: paused;
+}
+
+@keyframes floatIcons {
+    0% { transform: translateY(0) translateX(0) rotate(0deg); }
+    25% { transform: translateY(-15px) translateX(8px) rotate(5deg); }
+    50% { transform: translateY(-30px) translateX(-8px) rotate(-5deg); }
+    75% { transform: translateY(-20px) translateX(12px) rotate(10deg); }
+    100% { transform: translateY(0) translateX(-5px) rotate(0deg); }
+}
+
+/* ૨. હેડર (Navigation) */
+.header {
+    background: rgba(255, 255, 255, 0.95);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 8%;
+    height: 80px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header__title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #FFA955;
+}
+
+.header__title span {
+    color: #683300;
+}
+
+.header__menus {
+    display: flex;
+    gap: 20px;
+    font-size: 15px;
+}
+
+.header__menus li a {
+    color: #683300;
+    font-weight: 600;
+    transition: 0.3s;
+    padding: 6px 12px;
+    border-radius: 4px;
+}
+
+.header__menus li a:hover, .header__menus li a.active {
+    color: white;
+    background: #FFA955;
+}
+
+/* Login/Register Buttons */
+.auth-buttons {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.login-link {
+    color: #683300;
+    font-weight: 600;
+}
+
+.register-btn {
+    background: #683300;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.register-btn:hover {
+    background: #FFA955;
+}
+
+/* --- ૩. હોમ સેક્શન (Hero Section) --- */
+.section-home {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 60px 8%;
+    min-height: calc(100vh - 80px);
+    position: relative;
+    z-index: 2;
+}
+
+.section-home__content {
+    flex: 1;
+    animation: slideInLeft 1.2s ease-out;
+}
+
+.hero-title {
+    font-size: 42px;
+    color: #110a04;
+    line-height: 1.2;
+    font-weight: 700;
+    animation: fadeInDown 1s ease-in-out;
+}
+
+.hero-title2 {
+    font-size: 38px;
+    margin-top: 5px;
+}
+
+.hero-title2 span {
+    color: #ff6b81;
+    text-shadow: 2px 2px 10px rgba(255, 107, 129, 0.3);
+    animation: colorGlow 3s infinite alternate;
+}
+
+.hero-subtitle {
+    font-size: 16px;
+    margin: 20px 0;
+    color: #555;
+    max-width: 500px;
+    font-weight: 500;
+    animation: fadeIn 1.5s ease-in-out;
+}
+
+.section-home__buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+    animation: fadeInUp 1.5s ease-in-out;
+}
+
+.btn-primary, .btn-light {
+    padding: 14px 28px;
+    border-radius: 50px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background: #FFA955;
+    color: white;
+    box-shadow: 0 8px 15px rgba(255, 169, 85, 0.3);
+}
+
+.btn-primary:hover {
+    background: #683300;
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 12px 20px rgba(104, 51, 0, 0.3);
+}
+
+.btn-light {
+    border: 2px solid #FFA955;
+    color: #FFA955;
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.btn-light:hover {
+    background: #FFA955;
+    color: white;
+    transform: translateY(-5px) scale(1.05);
+}
+
+.section-home__image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    position: relative;
+    animation: slideInRight 1.2s ease-out;
+}
+
+/* ઈમેજ પાછળની ગ્લો રિંગ */
+.image-glow-ring {
+    position: absolute;
+    width: 430px;
+    height: 430px;
+    border-radius: 50%;
+    background: linear-gradient(45deg, #ffa955, #ff6b81);
+    z-index: 1;
+    opacity: 0.4;
+    filter: blur(15px);
+    animation: pulseRing 3s infinite alternate;
+}
+
+@keyframes pulseRing {
+    0% { transform: scale(0.95); opacity: 0.3; }
+    100% { transform: scale(1.08); opacity: 0.7; }
+}
+
+/* --- ૪. આઇસક્રીમ ઈમેજ માટેનું 45°-55° રોટેટ (5 સેકન્ડ ડ્યુરેશન) એનિમેશન --- */
+.section-home__image img {
+    width: 100%;
+    max-width: 420px;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 8px solid white;
+    box-shadow: 0 20px 40px rgba(104, 51, 0, 0.2);
+    animation: floatImage 4s ease-in-out infinite;
+    
+    transition: transform 5s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.5s, border-color 0.5s;
+    cursor: pointer;
+    position: relative;
+    z-index: 2;
+}
+
+.section-home__image img:hover {
+    transform: rotate(50deg) scale(1.06);
+    border: 8px solid #ff6b81;
+    box-shadow: 0 0 40px rgba(255, 107, 129, 0.7);
+}
+
+/* --- ૫. એનિમેશન કીફ્રેમ્સ --- */
+@keyframes floatImage {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-15px) rotate(1deg); }
+}
+
+@keyframes slideInLeft {
+    0% { opacity: 0; transform: translateX(-80px); }
+    100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInRight {
+    0% { opacity: 0; transform: translateX(80px); }
+    100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeInDown {
+    0% { opacity: 0; transform: translateY(-20px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+@keyframes colorGlow {
+    0% { color: #ff6b81; }
+    50% { color: #ffa955; }
+    100% { color: #ff4757; }
+}
+
+/* ૬. ફૂટર */
+.footer {
+    text-align: center;
+    padding: 20px;
+    background: #683300;
+    color: white;
+    font-size: 14px;
+}
+
+/* ૭. મોબાઈલ રિસ્પોન્સિવ */
+@media (max-width: 768px) {
+    .header {
+        flex-direction: column;
+        height: auto;
+        padding: 15px;
+        gap: 10px;
+    }
+    
+    .section-home {
+        flex-direction: column;
+        text-align: center;
+        padding: 40px 5%;
+    }
+    
+    .hero-title { font-size: 30px; }
+    .hero-title2 { font-size: 26px; }
+
+    .section-home__buttons {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .header__menus {
+        gap: 10px;
+        font-size: 13px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .section-home__image { margin-top: 40px; }
+
+    .section-home__image img {
+        max-width: 280px;
+        height: 280px;
+    }
+
+    .image-glow-ring {
+        width: 290px;
+        height: 290px;
+    }
+}

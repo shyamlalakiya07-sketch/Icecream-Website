@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Success | Ice Cream Delights</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #fffaf6;
+            margin: 0;
+            padding: 0;
+        }
+        .success-box {
+            max-width: 600px;
+            margin: 80px auto;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+            text-align: center;
+            padding: 40px 25px;
+        }
+        .success-box h2 {
+            color: #1b8f4c;
+            margin-bottom: 15px;
+        }
+        .success-box p {
+            color: #444;
+            font-size: 18px;
+            margin: 8px 0;
+        }
+        .success-box a {
+            display: inline-block;
+            margin-top: 20px;
+            background: #683300;
+            color: white;
+            text-decoration: none;
+            padding: 12px 22px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="page-animate page-order-success">
+    <div class="success-box">
+        <h2>✅ Payment Successful</h2>
+        <p>Your order has been placed successfully.</p>
+        <p>Payment ID: {{ payment_id }}</p>
+        <a href="{{ url_for('my_orders') }}">View My Orders</a>
+    </div>
+{% include '_footer.html' %}
+</body>
+</html>

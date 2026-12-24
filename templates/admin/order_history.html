@@ -1,0 +1,248 @@
+{% extends "admin/admin_base.html" %}
+{% block content %}
+
+<div style="padding: 30px; background-color: #f4f7f6; min-height: 100vh; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+    
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+        <h2 style="color: #683300; margin: 0; font-size: 1.8rem; border-left: 5px solid #683300; padding-left: 15px;">
+            <i class="fas fa-shopping-basket"></i> Customer Order History
+        </h2>
+        <span style="background: #683300; color: white; padding: 5px 15px; border-radius: 20px; font-size: 0.9rem;">
+            Total Orders: {{ orders|length }}
+        </span>
+    </div>
+
+    <!-- Search Bar & Dropdown Filter Section -->
+    <div style="display: flex; gap: 15px; margin-bottom: 20px; flex-wrap: wrap;">
+        
+        <!-- Search Bar -->
+        <div style="flex: 1; min-width: 250px;">
+            <input type="text" id="searchInput" onkeyup="filterTable()" placeholder="🔍 Search by Customer Name or Order ID..." 
+                   style="width: 100%; padding: 12px 15px; border: 1px solid #ddd; border-radius: 8px; font-size: 1rem; outline: none; background: white;">
+        </div>
+
+        <!-- Dropdown Filter List -->
+        <div style="width: 240px;">
+            <select id="statusFilter" onchange="filterTable()" 
+                    style="width: 100%; padding: 12px 15px; border: 1px solid #ddd; border-radius: 8px; font-size: 1rem; background: white; outline: none; cursor: pointer;">
+                <option value="">📂 All Orders / Tables</option>
+                <option value="table">🪑 Table Booking</option>
+                <option value="online">🛍️ Online Order</option>
+            </select>
+        </div>
+
+    </div>
+
+    <div style="overflow-x: auto; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); background: white;">
+        <table style="width: 100%; border-collapse: collapse; min-width: 1000px;">
+            <thead>
+                <tr style="background: #2c3e50; color: white; text-align: left;">
+                    <th style="padding: 18px;">Order ID</th>
+                    <th style="padding: 18px;">Customer Name</th>
+                    <th style="padding: 18px;">Delivery Address</th> 
+                    <th style="padding: 18px;">Items Details</th>
+                    <th style="padding: 18px;">Total Amount</th>
+                    <th style="padding: 18px;">Date & Time</th>
+                    <th style="padding: 18px; text-align: center;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+                <tr style="border-bottom: 1px solid #f0f0f0; transition: background 0.3s;" onmouseover="this.style.backgroundColor='#f9fbfd'" onmouseout="this.style.backgroundColor='white'">
+                    
+                    <td style="padding: 15px; font-weight: bold; color: #2c3e50;">
+                        #{{ order.id }}
+                    </td>
+                    
+                    <td style="padding: 15px; color: #444; font-weight: 600;">
+                        <i class="fas fa-user-circle"></i> {{ order.name }}
+                    </td>
+
+                    <td style="padding: 15px; color: #e67e22; font-weight: 500; max-width: 250px; word-wrap: break-word;">
+                        <i class="fas fa-map-marker-alt"></i> {{ order.address if order.address else 'ટેબલ બુકિંગ અથવા ઓનલાઇન' }}
+                    </td>
+                    
+                    <td style="padding: 15px; color: #555; max-width: 300px; line-height: 1.4;">
+                        <div class="items-preview-box" data-items-json='{{ order.items_json|e }}' style="background: #f8f9fa; padding: 8px; border-radius: 6px; border: 1px solid #eee; font-size: 0.9rem;">
+                        </div>
+                    </td>
+                    
+                    <td style="padding: 15px; font-weight: bold; color: #27ae60; font-size: 1.1rem;">
+                        ₹{{ order.total_price }}
+                    </td>
+                    
+                    <td style="padding: 15px; font-size: 0.85rem; color: #666;">
+                        {{ order.date_ordered }}
+                    </td>
+                    
+                    <td style="padding: 15px; text-align: center; white-space: nowrap;">
+                        <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
+                        <a href="{{ url_for('admin_order_details', id=order.id) }}"
+                           style="background:#683300;color:white;padding:8px 12px;border-radius:5px;text-decoration:none;display:block;">
+                            <i class="fas fa-eye"></i> View
+                        </a>
+
+                        <a href="{{ url_for('complete_bill', booking_id=order.id) }}" target="_blank"
+                           style="background:#3498db;color:white;border:none;padding:8px 12px;border-radius:5px;cursor:pointer;display:block;text-decoration:none;">
+                            <i class="fas fa-print"></i> Bill
+                        </a>
+
+                        <a href="{{ url_for('delete_order', id=order.id) }}"
+                           onclick="return confirm('શું તમે આ ઓર્ડર હિસ્ટ્રી ડિલીટ કરવા માંગો છો?')"
+                           style="background:#e74c3c;color:white;padding:8px 12px;border-radius:5px;text-decoration:none;display:block;">
+                            <i class="fas fa-trash-alt"></i> Delete
+                        </a>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% if not orders %}
+    <div style="text-align: center; padding: 60px; background: white; border-radius: 12px; margin-top: 25px;">
+        <i class="fas fa-history" style="font-size: 4rem; color: #ddd;"></i>
+        <h3 style="color: #888; margin-top: 20px;">હજી સુધી કોઈ ઓર્ડર મળ્યા નથી.</h3>
+        <p style="color: #aaa;">જ્યારે કોઈ ગ્રાહક ઓર્ડર આપશે, ત્યારે તેની વિગત અહીં દેખાશે.</p>
+    </div>
+    {% endif %}
+</div>
+
+<script>
+// ૧. સર્ચ બાર અને ડ્રોપડાઉન ફિલ્ટર માટેનું ફંક્શન
+function filterTable() {
+    let input = document.getElementById('searchInput').value.toLowerCase();
+    let filter = document.getElementById('statusFilter').value.toLowerCase();
+    let table = document.querySelector('table tbody');
+    let rows = table.getElementsByTagName('tr');
+
+    for (let i = 0; i < rows.length; i++) {
+        let row = rows[i];
+        let addressCell = row.cells[2].textContent.toLowerCase(); // Delivery Address ਵਾਲੀ ಕಾಲਮ
+        let textContent = row.textContent.toLowerCase();
+        
+        let matchesSearch = textContent.includes(input);
+        let matchesDropdown = true;
+
+        if (filter === "table") {
+            // જો એડ્રેસમાં 'ટેબલ' કે 'table' શબ્દ હોય તો જ ટેબલ બુકિંગ ગણવું
+            matchesDropdown = addressCell.includes('ટેબલ') || addressCell.includes('table');
+        } else if (filter === "online") {
+            // જો એડ્રેસમાં 'ટેબલ' કે 'table' ન હોય તો તેને ઓનલાઈન ઓર્ડર ગણવો
+            matchesDropdown = !addressCell.includes('ટેબલ') && !addressCell.includes('table');
+        }
+
+        if (matchesSearch && matchesDropdown) {
+            row.style.display = "";
+        } else {
+            row.style.display = "none";
+        }
+    }
+}
+
+// ૨. એડમિન પેનલના ટેબલમાં આઈટમ્સને સુંદર લિસ્ટ સ્વરૂપે બતાવવા માટેનું લોજિક
+document.querySelectorAll('.items-preview-box').forEach(box => {
+    try {
+        let parsed = JSON.parse(box.getAttribute('data-items-json') || '[]');
+        let items = Array.isArray(parsed)
+            ? parsed
+            : (Array.isArray(parsed.order_items)
+                ? parsed.order_items
+                : (Array.isArray(parsed.items) ? parsed.items : [parsed]));
+        let html = "<ul style='margin:0; padding-left:15px;'>";
+        items.forEach(item => {
+            const name = item.name || item.item || item.type || 'Item';
+            const quantity = item.qty ?? item.quantity ?? 1;
+            if(name) {
+                html += `<li>${name} (x${quantity})</li>`;
+            }
+        });
+        html += "</ul>";
+        box.innerHTML = html;
+    } catch(e) {
+        box.innerHTML = box.getAttribute('data-items-json');
+    }
+});
+
+// ૩. પ્રિન્ટ બિલ બટન પર ક્લિક કરવાથી પ્રોપર બિલ જનરેટ કરવાનું લોજિક
+document.querySelectorAll('.btn-print-bill').forEach(btn => {
+    btn.addEventListener('click', function() {
+        let id = this.getAttribute('data-id');
+        let name = this.getAttribute('data-name');
+        let address = this.getAttribute('data-address');
+        let rawItems = this.getAttribute('data-items');
+        let total = this.getAttribute('data-total');
+        let date = this.getAttribute('data-date');
+
+        let tableRows = "";
+        try {
+            const parsedItems = JSON.parse(rawItems || '[]');
+            const itemsArray = Array.isArray(parsedItems)
+                ? parsedItems
+                : (Array.isArray(parsedItems.order_items)
+                    ? parsedItems.order_items
+                    : (Array.isArray(parsedItems.items) ? parsedItems.items : [parsedItems]));
+
+            itemsArray.forEach(item => {
+                const itemName = item.name || item.item || item.type || 'Item';
+                const itemPrice = Number(item.price || 0);
+                const itemQty = Number(item.quantity || item.qty || 1);
+                const itemTotal = Number(item.total || itemPrice * itemQty);
+                tableRows += `
+                    <tr>
+                        <td style="padding: 8px; border: 1px solid #ddd; text-align: left;">${itemName}</td>
+                        <td style="padding: 8px; border: 1px solid #ddd; text-align: center;">₹${itemPrice.toFixed(2)}</td>
+                        <td style="padding: 8px; border: 1px solid #ddd; text-align: center;">${itemQty}</td>
+                        <td style="padding: 8px; border: 1px solid #ddd; text-align: right;">₹${itemTotal.toFixed(2)}</td>
+                    </tr>
+                `;
+            });
+        } catch(e) {
+            tableRows = `<tr><td colspan="4" style="padding:8px; border:1px solid #ddd;">${rawItems}</td></tr>`;
+        }
+
+        let bill = `
+        <div style="font-family: 'Segoe UI', Arial, sans-serif; padding: 25px; color: #333; max-width: 450px; margin: auto; border: 1px solid #eee; border-radius: 10px;">
+            <h2 style="text-align:center; margin-bottom: 5px; color: #683300;">🍦 Ice Cream Delights 🍦</h2>
+            <p style="text-align:center; margin-top:0; color:#666; font-size:0.9rem;">Order Invoice</p>
+            <hr style="border: none; border-top: 1px dashed #bbb; margin: 15px 0;">
+            <p style="margin: 5px 0;"><b>Order ID :</b> #${id}</p>
+            <p style="margin: 5px 0;"><b>Customer :</b> ${name}</p>
+            <p style="margin: 5px 0;"><b>Address :</b> ${address}</p> 
+            <p style="margin: 5px 0;"><b>Date :</b> ${date}</p>
+            <hr style="border: none; border-top: 1px dashed #bbb; margin: 15px 0;">
+            
+            <h3 style="color: #683300; margin-bottom: 10px;">Order Details</h3>
+            <table style="width: 100%; border-collapse: collapse; font-size: 0.95rem;">
+                <thead>
+                    <tr style="background: #f5f5f5;">
+                        <th style="padding: 8px; border: 1px solid #ddd;">Item</th>
+                        <th style="padding: 8px; border: 1px solid #ddd;">Price</th>
+                        <th style="padding: 8px; border: 1px solid #ddd;">Qty</th>
+                        <th style="padding: 8px; border: 1px solid #ddd;">Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${tableRows}
+                </tbody>
+            </table>
+            
+            <hr style="border: none; border-top: 1px dashed #bbb; margin: 15px 0;">
+            <h2 style="text-align: right; margin: 0; color: #27ae60; font-size: 1.5rem;">Grand Total: ₹${total}</h2>
+            <p style="text-align: center; margin-top: 25px; color: #888; font-size: 0.85rem;">Thank You! Visit Again 😊</p>
+        </div>
+        `;
+
+        let w = window.open("","","width=600,height=700");
+        w.document.write(bill);
+        w.document.close();
+        
+        setTimeout(() => {
+            w.print();
+        }, 300);
+    });
+});
+</script>
+
+{% endblock %}

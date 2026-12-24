@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ice Cream Delights - Email & OTP Technical Documentation</title>
+    <style>
+        @media print {
+            body { font-size: 12pt; background: #fff; }
+            .no-print { display: none; }
+            .container { box-shadow: none; border: none; padding: 0; }
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            border-top: 8px solid #683300;
+        }
+        h1 {
+            color: #683300;
+            border-bottom: 3px solid #FFA955;
+            padding-bottom: 10px;
+            font-size: 24px;
+        }
+        h2 {
+            color: #d35400;
+            margin-top: 25px;
+            font-size: 18px;
+            border-left: 4px solid #683300;
+            padding-left: 10px;
+        }
+        .badge {
+            background: #fff3e6;
+            color: #683300;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        pre {
+            background: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-size: 13px;
+        }
+        code {
+            font-family: 'Consolas', 'Courier New', Courier, monospace;
+        }
+        .box {
+            background: #fff9f4;
+            border: 1px solid #ffe3cb;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        ul {
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        .btn-print {
+            background: #683300;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+        .btn-print:hover {
+            background: #844200;
+        }
+        .footer {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 12px;
+            color: #777;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <button class="btn-print no-print" onclick="window.print()">🖨️ PDF માં સેવ કરો / Print PDF</button>
+
+        <div style="text-align: center; margin-bottom: 30px;">
+            <h1 style="border: none; margin: 0; font-size: 26px;">🍦 Ice Cream Delights</h1>
+            <p style="margin: 5px 0; color: #666; font-size: 14px;">Email Verification & OTP System Technical Documentation</p>
+        </div>
+
+        <hr style="border: 0; border-top: 1px solid #eee; margin-bottom: 25px;">
+
+        <h2>૧. 📩 ઈમેઈલ મોકલવા માટે કયો કોડ / લોજિક વાપરવામાં આવ્યો છે?</h2>
+        <div class="box">
+            <p>તમારી વેબસાઈટ પાયથન ફ્લાસ્ક (Python Flask) પર આધારિત છે અને તેમાં ઈમેઈલ ડિલિવરી માટે <b>SMTP (Simple Mail Transfer Protocol)</b> નો ઉપયોગ કરવામાં આવ્યો છે.</p>
+            <ul>
+                <li><b>સર્વર અને પ્રોટોકોલ:</b> <code>smtp.gmail.com</code> (Port <code>465</code> SSL સાથે)</li>
+                <li><b>પાયથન મોડ્યુલ્સ:</b> <code>smtplib</code>, <code>email.mime.text.MIMEText</code>, <code>email.mime.multipart.MIMEMultipart</code></li>
+                <li><b>Sender Email:</b> <code>icecreamdelight29@gmail.com</code></li>
+                <li><b>App Password:</b> <code>wrvmxisohnpeofuo</code> (Gmail App Password Security)</li>
+            </ul>
+        </div>
+
+        <p><b>મુખ્ય કોડ સ્નિપેટ (app.py):</b></p>
+        <pre><code># SMTP ઈમેઈલ કન્ફિગરેશન (app.py lines 59-75)
+SENDER_EMAIL = "icecreamdelight29@gmail.com"
+SENDER_PASSWORD = "wrvmxisohnpeofuo"
+
+def send_email_otp(receiver_email, otp_code):
+    msg = MIMEText(f"ICECREAM DELIGHTS: Your OTP for password reset is {otp_code}.")
+    msg['Subject'] = 'Password Reset OTP - ICECREAM DELIGHTS'
+    msg['From'] = SENDER_EMAIL
+    msg['To'] = receiver_email
+    
+    with smtplib.SMTP_SSL('smtp.gmail.com', 465) as server:
+        server.login(SENDER_EMAIL, SENDER_PASSWORD)
+        server.sendmail(SENDER_EMAIL, receiver_email, msg.as_string())
+    return True</code></pre>
+
+        <h2>૨. 🔢 ઈમેઈલ પર Max કેટલા OTP જઈ શકે અને તેની લિમિટ કેટલી છે?</h2>
+        <div class="box">
+            <ul>
+                <li><b>OTP ફોર્મેટ:</b> કોડમાં <code>random.randint(100000, 999999)</code> નો ઉપયોગ થયેલો છે (<a href="file:///d:/240431112/Icecream/app.py#L640">app.py line 640</a>). આથી દર વખતે <b>૬ આંકડાનો (6-Digit Numeric)</b> રેન્ડમ OTP બને છે (જેમ કે: <code>584920</code>).</li>
+                <li><b>સર્વર સેન્ડિંગ લિમિટ:</b> પાયથન કોડમાં OTP રિસેન્ડ કરવા પર કોઈ ફિક્સ લિમિટ મૂકેલી નથી, યુઝર ગમે તેટલી વાર OTP મંગાવી શકે છે.</li>
+                <li><b>Gmail SMTP લિમિટ:</b> ગૂગલના ફ્રી Gmail અકાઉન્ટમાંથી એક દિવસમાં મહત્તમ <b>500 ઈમેઈલ (OTP Messages)</b> મોકલી શકાય છે.</li>
+                <li><b>OTP વલિડિટી:</b> દરેક જનરેટ થયેલો OTP <b>10 મિનિટ</b> સુધી જ માન્ય રહે છે.</li>
+            </ul>
+        </div>
+
+        <h2>૩. 🔑 જે ઈમેઈલથી યુઝર લોગિન થાય તેના પર જ ઈમેઈલ કેવી રીતે પહોંચે છે?</h2>
+        <div class="box">
+            <p>જ્યારે કોઈ યુઝર વેબસાઈટ પર લોગિન કરે છે ત્યારે આ મુજબ ઓટોમેટિક સ્ટેપ્સ ફોલો થાય છે:</p>
+            <ol>
+                <li><b>ઈનપુટ ઈમેઈલ મેળવવો:</b> ગ્રાહક લોગિન પેજ પર પોતાનો ઈમેઈલ (જેમ કે <code>user@gmail.com</code>) ટાઈપ કરે છે.</li>
+                <li><b>ડેટાબેઝ વેરિફિકેશન:</b> બેકએન્ડ કોડ <code>User.query.filter_by(email=email).first()</code> દ્વારા <code>maruti.db</code> માંથી તે યુઝરનો રેકોર્ડ ચેક કરે છે.</li>
+                <li><b>ડાયનેમિક પેરામીટર પાસિંગ:</b> લોગિન સક્સેસફુલ થતાં જ ફ્લાસ્ક કોડ યુઝરના જ ઈમેઈલને પેરામીટર તરીકે પાસ કરીને આ ફંક્શન એક્ઝિક્યુટ કરે છે:
+                    <br><code>send_user_welcome_email_localized(user.email, user.fullname)</code>
+                </li>
+                <li><b>ઈનબોક્સ ડિલિવરી:</b> આ ફંક્શન ઈમેઈલ હેડરમાં <code>msg['To'] = user_email</code> સેટ કરે છે. આથી જે યુઝરે લોગિન બોક્સમાં પોતાનો ઈમેઈલ લખ્યો હતો, બરાબર તે જ ઈમેઈલ આઈડીના ઈનબોક્સમાં વેબસાઈટની વિગતો સાથેનો સુંદર <b>Welcome Email</b> પહોંચી જાય છે.</li>
+            </ol>
+        </div>
+
+        <p><b>લોગિન & ઈમેઈલ ડિલિવરી કોડ સ્નિપેટ (app.py lines 544-579):</b></p>
+        <pre><code># Login Route Handling
+@app.route('/login', methods=['GET', 'POST'])
+def login():
+    if request.method == 'POST':
+        email = request.form.get('email').strip().lower()
+        pwd = request.form.get('password')
+        user = User.query.filter_by(email=email).first()
+        
+        if user and check_password_hash(user.password, pwd):
+            session['user'] = user.fullname
+            session['email'] = user.email
+            
+            # 📩 તે જ યુઝરના ઈમેઈલ પર Welcome Mail મોકલવાનો ઓટોમેટિક કોલ
+            send_user_welcome_email_localized(user.email, user.fullname)
+            
+            return redirect(url_for('index'))</code></pre>
+
+        <div class="footer">
+            <p>© 2026 Ice Cream Delights | Project Technical Documentation | Created for Karavadra Vivek (240431112)</p>
+        </div>
+    </div>
+
+</body>
+</html>
+

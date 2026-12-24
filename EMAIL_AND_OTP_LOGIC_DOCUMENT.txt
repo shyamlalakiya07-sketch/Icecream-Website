@@ -1,0 +1,74 @@
+================================================================================
+            ICE CREAM DELIGHTS - EMAIL & OTP SYSTEM TECHNICAL DOCUMENTATION
+================================================================================
+
+૧. 📩 ઈમેઈલ મોકલવા માટે કયો કોડ / લોજિક વાપરવામાં આવ્યો છે?
+--------------------------------------------------------------------------------
+તમારી વેબસાઈટ પાયથન ફ્લાસ્ક (Python Flask) પર આધારિત છે અને તેમાં ઈમેઈલ ડિલિવરી માટે
+SMTP (Simple Mail Transfer Protocol) નો ઉપયોગ કરવામાં આવ્યો છે.
+
+- સર્વર અને પ્રોટોકોલ: smtp.gmail.com (Port 465 SSL સાથે)
+- પાયથન મોડ્યુલ્સ: smtplib, email.mime.text.MIMEText, email.mime.multipart.MIMEMultipart
+- Sender Email: icecreamdelight29@gmail.com
+- App Password: wrvmxisohnpeofuo (Gmail App Password Security)
+
+મુખ્ય કોડ સ્નિપેટ (app.py lines 59-75):
+SENDER_EMAIL = "icecreamdelight29@gmail.com"
+SENDER_PASSWORD = "wrvmxisohnpeofuo"
+
+def send_email_otp(receiver_email, otp_code):
+    msg = MIMEText(f"ICECREAM DELIGHTS: Your OTP for password reset is {otp_code}.")
+    msg['Subject'] = 'Password Reset OTP - ICECREAM DELIGHTS'
+    msg['From'] = SENDER_EMAIL
+    msg['To'] = receiver_email
+    
+    with smtplib.SMTP_SSL('smtp.gmail.com', 465) as server:
+        server.login(SENDER_EMAIL, SENDER_PASSWORD)
+        server.sendmail(SENDER_EMAIL, receiver_email, msg.as_string())
+    return True
+
+
+૨. 🔢 ઈમેઈલ પર Max કેટલા OTP જઈ શકે અને તેની લિમિટ કેટલી છે?
+--------------------------------------------------------------------------------
+- OTP ફોર્મેટ: કોડમાં random.randint(100000, 999999) નો ઉપયોગ થયેલો છે (app.py line 640).
+  આથી દર વખતે ૬ આંકડાનો (6-Digit Numeric) રેન્ડમ OTP બને છે (જેમ કે: 584920).
+- સર્વર સેન્ડિંગ લિમિટ: પાયથન કોડમાં OTP રિસેન્ડ કરવા પર કોઈ ફિક્સ લિમિટ મૂકેલી નથી,
+  યુઝર ગમે તેટલી વાર OTP મંગાવી શકે છે.
+- Gmail SMTP લિમિટ: ગૂગલના ફ્રી Gmail અકાઉન્ટમાંથી એક દિવસમાં મહત્તમ 500 ઈમેઈલ (OTP Messages)
+  મોકલી શકાય છે.
+- OTP વેલિડિટી: દરેક જનરેટ થયેલો OTP 10 મિનિટ સુધી જ માન્ય રહે છે.
+
+
+૩. 🔑 જે ઈમેઈલથી યુઝર લોગિન થાય તેના પર જ ઈમેઈલ કેવી રીતે પહોંચે છે?
+--------------------------------------------------------------------------------
+જ્યારે કોઈ યુઝર વેબસાઈટ પર લોગિન કરે છે ત્યારે આ મુજબ ઓટોમેટિક સ્ટેપ્સ ફોલો થાય છે:
+
+1. ઈનપુટ ઈમેઈલ મેળવવો: ગ્રાહક લોગિન પેજ પર પોતાનો ઈમેઈલ (જેમ કે user@gmail.com) ટાઈપ કરે છે.
+2. ડેટાબેઝ વેરિફિકેશન: બેકએન્ડ કોડ User.query.filter_by(email=email).first() દ્વારા
+   maruti.db માંથી તે યુઝરનો રેકોર્ડ ચેક કરે છે.
+3. ડાયનેમિક પેરામીટર પાસિંગ: લોગિન સક્સેસફુલ થતાં જ ફ્લાસ્ક કોડ યુઝરના જ ઈમેઈલને
+   પેરામીટર તરીકે પાસ કરીને આ ફંક્શન એક્ઝિક્યુટ કરે છે:
+   send_user_welcome_email_localized(user.email, user.fullname)
+4. ઈનબોક્સ ડિલિવરી: આ ફંક્શન ઈમેઈલ હેડરમાં msg['To'] = user_email સેટ કરે છે.
+   આથી જે યુઝરે લોગિન બોક્સમાં પોતાનો ઈમેઈલ લખ્યો હતો, બરાબર તે જ ઈમેઈલ આઈડીના
+   ઈનબોક્સમાં વેબસાઈટની વિગતો સાથેનો સુંદર Welcome Email પહોંચી જાય છે.
+
+લોગિન & ઈમેઈલ ડિલિવરી કોડ સ્નિપેટ (app.py lines 544-579):
+@app.route('/login', methods=['GET', 'POST'])
+def login():
+    if request.method == 'POST':
+        email = request.form.get('email').strip().lower()
+        pwd = request.form.get('password')
+        user = User.query.filter_by(email=email).first()
+        
+        if user and check_password_hash(user.password, pwd):
+            session['user'] = user.fullname
+            session['email'] = user.email
+            
+            # તે જ યુઝરના ઈમેઈલ પર Welcome Mail મોકલવાનો ઓટોમેટિક કોલ
+            send_user_welcome_email_localized(user.email, user.fullname)
+            
+            return redirect(url_for('index'))
+
+================================================================================
+

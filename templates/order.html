@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Order | Ice Cream Delights</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='order.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* પ્રોગ્રેસ બાર માટેની સ્ટાઇલ */
+        #progressContainer {
+            display: none;
+            width: 100%;
+            background-color: #f3f3f3;
+            border-radius: 8px;
+            margin-top: 15px;
+            overflow: hidden;
+            border: 1px solid #ddd;
+        }
+        #progressBar {
+            width: 0%;
+            height: 22px;
+            background-color: #27ae60;
+            text-align: center;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+            line-height: 22px;
+            transition: width 0.05s ease-in-out;
+        }
+    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="page-animate page-order">
+
+    <div class="floating-bg-icons">
+        <i class="fas fa-ice-cream" style="top: 8%; left: 4%; animation-duration: 6s; font-size: 3rem;"></i>
+        <i class="fas fa-ice-cream" style="top: 15%; left: 25%; animation-duration: 7s; font-size: 2.2rem;"></i>
+        <i class="fas fa-ice-cream" style="top: 25%; left: 70%; animation-duration: 8s; font-size: 2.8rem;"></i>
+        <i class="fas fa-ice-cream" style="top: 40%; left: 12%; animation-duration: 6.5s; font-size: 2.5rem;"></i>
+        <i class="fas fa-ice-cream" style="top: 60%; left: 85%; animation-duration: 7.5s; font-size: 3.2rem;"></i>
+        <i class="fas fa-ice-cream" style="bottom: 10%; left: 30%; animation-duration: 9s; font-size: 2.7rem;"></i>
+        <i class="fas fa-ice-cream" style="bottom: 20%; left: 60%; animation-duration: 8.5s; font-size: 2.4rem;"></i>
+        <i class="fas fa-utensils" style="top: 12%; right: 15%; animation-duration: 7.5s; font-size: 2rem;"></i>
+        <i class="fas fa-utensils" style="top: 50%; left: 45%; animation-duration: 8.5s; font-size: 2.2rem;"></i>
+        <i class="fas fa-heart" style="bottom: 15%; left: 8%; animation-duration: 6.5s; font-size: 2.2rem;"></i>
+        <i class="fas fa-heart" style="top: 30%; right: 8%; animation-duration: 7.2s; font-size: 2.5rem;"></i>
+        <i class="fas fa-cookie-bite" style="top: 75%; left: 20%; animation-duration: 8s; font-size: 2.6rem;"></i>
+        <i class="fas fa-cookie-bite" style="top: 20%; left: 45%; animation-duration: 6.8s; font-size: 2.3rem;"></i>
+        <i class="fas fa-mug-hot" style="bottom: 35%; right: 12%; animation-duration: 9s; font-size: 2.4rem;"></i>
+        <i class="fas fa-star" style="top: 45%; right: 30%; animation-duration: 6s; font-size: 2rem;"></i>
+        <i class="fas fa-candy-cane" style="bottom: 8%; right: 35%; animation-duration: 8.2s; font-size: 2.5rem;"></i>
+    </div>
+
+<header class="header">
+    <div class="logo">
+        <h1 class="header__title"> 🍦Ice cream <span>Delights</span></h1>
+    </div>
+    
+    <nav>
+        <ul class="header__menus">
+            <li><a href="{{ url_for('index') }}">Home</a></li>
+            <li><a href="{{ url_for('menu') }}" >Menu</a></li>
+            <li><a href="{{ url_for('book_table') }}">Book Table</a></li>
+            <li><a href="{{ url_for('contact') }}">Contact</a></li>
+            <li><a href="{{ url_for('about') }}">About Us</a></li>
+            <li><a href="{{ url_for('my_orders') }}">My Orders</a></li>
+        </ul>
+    </nav>
+
+    <div class="auth-buttons">
+        <a href="{{ url_for('cart') }}" class="cart-link" style="color:#683300; margin-right:12px;"><i class="fas fa-shopping-cart"></i> Cart ({{ cart_count }}) ₹{{ cart_total }}</a>
+        {% if session.get('user') %}
+            <a href="{{ url_for('my_account') }}" style="color: #FFA955; font-weight: bold;"><i class="fas fa-user-circle"></i> {{ session.get('user') }}</a>
+        {% else %}
+            <a href="{{ url_for('login') }}" class="login-link">Login</a>
+            <a href="{{ url_for('register') }}" class="register-btn">Register</a>
+        {% endif %}
+    </div>
+</header>
+
+<section class="section-menu" id="orderPage">
+    <h1 class="section-title">Order Your Favorite Dish</h1>
+
+    <div class="booking-form-box" style="max-width: 600px; margin: 30px auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.08); text-align: left;">
+        
+        <div style="margin-bottom: 20px;">
+            <label style="font-weight: 600; color: #683300; display: block; margin-bottom: 8px;">પસંદગીની વાનગી પસંદ કરો (Select Dish):</label>
+            <select id="mainItemSelect" style="width: 100%; padding: 12px; border-radius: 8px; border: 2px solid #FFCFA2; font-weight: 600; color: #683300; outline: none;">
+                <option value="" disabled selected>--- વાનગી પસંદ કરો ---</option>
+                <optgroup label="ICECREAM FLAVOURS">
+                    <option value="100" data-name="Venila"> Venila - ₹100</option>
+                    <option value="100" data-name="Chocolate">Chocolate- ₹100</option>
+                    <option value="90" data-name="Strawbreey">Strawbreey- ₹90</option>
+                    <option value="90" data-name="butterscotch">butterscotch- ₹90</option>
+                    <option value="100" data-name="mango">mango- ₹100</option>
+                    <option value="110" data-name="kesar pista">kesar pista- ₹110</option>
+                    <option value="100" data-name="coffee">coffee - ₹100</option>
+                    <option value="100" data-name="pista">pista- ₹100</option>
+                    <option value="120" data-name="malai kulfiice">malai kulfiice- ₹120</option>
+                    <option value="120" data-name="belgian chocolate">belgian chocolate- ₹120</option>
+                </optgroup>
+                <optgroup label="SUNDAES">
+                    <option value="120" data-name="ChocoBlast"> ChocoBlast - ₹120</option>
+                    <option value="100" data-name="Browinie sundaes">Browinie sundaes- ₹100</option>
+                    <option value="100" data-name="mango">mango- ₹100</option>
+                    <option value="110" data-name="oreo">oreo- ₹110</option>
+                    <option value="120" data-name="strawberry">strawberry- ₹120</option>
+                    <option value="110" data-name="turtle">turtle- ₹110</option>
+                </optgroup>
+                <optgroup label="ICECREAM CUPS & CONES">
+                    <option value="80" data-name="Dark Chocolate Cups "> Dark Chocolate Cups - ₹80</option>
+                    <option value="100" data-name="Chocolate Cups">Chocolate Cups- ₹100</option>
+                    <option value="110" data-name="kesar pista Cups">kesar pista Cups- ₹110</option>
+                    <option value="120" data-name="American nuts Cups">American nuts Cups- ₹120</option>
+                    <option value="100" data-name="Chocolate Cones">Chocolate Cones- ₹100</option>
+                    <option value="120" data-name="strawberry Cones">strawberry Cones- ₹120</option>
+                    <option value="90" data-name="Butterscotch cones">ButterscotchCones - ₹90</option>
+                    <option value="80" data-name="Belgian">Belgian Cones- ₹80</option>
+                </optgroup>
+                <optgroup label="MILK SHAKES">
+                    <option value="100" data-name="Mengo milkshake"> Mengo milkshake - ₹100</option>
+                    <option value="110" data-name="Oreo">Oreo- ₹110</option>
+                    <option value="110" data-name="Banana">Banana- ₹110</option>
+                    <option value="130" data-name="Strawberry">Strawberry- ₹130</option>
+                    <option value="120" data-name="Very Bery">Very Bery- ₹120</option>
+                    <option value="110" data-name="Mexican">Mexican- ₹110</option>
+                    <option value="100" data-name="Nutella">Nutella - ₹100</option>
+                    <option value="110" data-name="Belgian">Belgian- ₹110</option>
+                </optgroup>
+                <optgroup label="Special Desserts">
+                    <option value="100" data-name="Brownie Temptation">Brownie Temptation - ₹100</option>
+                    <option value="120" data-name="Browinie sundaes">Browinie sundaes - ₹120</option>
+                    <option value="90" data-name="Berry Heaven">Berry Heaven- ₹90</option>
+                    <option value="115" data-name="Chocolate moltenlava cakes">Chocolate moltenlava cakes - ₹115</option>
+                    <option value="150" data-name="ChocoBlast">ChocoBlast - ₹150</option>
+                    <option value="125" data-name="Ferrero Fantasy">Ferrero Fantasy - ₹125</option>
+                    <option value="90" data-name="Coffee">Coffee - ₹90</option>
+                </optgroup>
+                <optgroup label="Lassi">
+                    <option value="100" data-name="Punjabi Lassi">Punjabi Lassi - ₹100</option>
+                    <option value="100" data-name="Banarasi Lassi">Banarasi Lassi - ₹100</option>
+                    <option value="150" data-name="kulhad Lassi">kulhad Lassi - ₹150</option>
+                    <option value="90" data-name="Cold Coffee">Laasi - ₹90</option>
+                    <option value="125" data-name="Rose Lassi">Rose Lassi - ₹125</option>
+                    <option value="160" data-name="Pinapple Laasi">Pinapple Laasi - ₹160</option>
+                    <option value="155" data-name="Chocolate Lassi">Chocolate Lassi - ₹155</option>
+                </optgroup>
+            </select>
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <label style="font-weight: 600; color: #683300; display: block; margin-bottom: 8px;">નંગ (Quantity):</label>
+            <input type="number" id="mainItemQty" value="1" min="1" style="width: 100%; padding: 12px; border-radius: 8px; border: 2px solid #FFCFA2; font-weight: 600; color: #683300; outline: none;">
+        </div>
+
+        <button onclick="addItemToCart()" style="width: 100%; background: #27ae60; color: white; padding: 12px; border: none; border-radius: 8px; font-size: 1.1rem; font-weight: bold; cursor: pointer; transition: 0.3s;">
+            <i class="fas fa-plus-circle"></i> ઓર્ડરમાં ઉમેરો (Add Item)
+        </button>
+    </div>
+
+    <div id="cartTableBox" style="max-width: 800px; margin: 30px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); display: none;">
+        <h3 style="color: #683300; margin-bottom: 15px; text-align: left;"><i class="fas fa-shopping-basket"></i> તમારી પસંદ કરેલી આઈટમ્સ:</h3>
+        <table style="width: 100%; border-collapse: collapse;">
+            <thead>
+                <tr style="background: #683300; color: white;">
+                    <th style="padding: 12px; text-align: left;">Item Name</th>
+                    <th style="padding: 12px;">Price</th>
+                    <th style="padding: 12px;">Qty</th>
+                    <th style="padding: 12px;">Total</th>
+                    <th style="padding: 12px;">Action</th>
+                </tr>
+            </thead>
+            <tbody id="cartBody"></tbody>
+        </table>
+    </div>
+
+    <div class="total-box">
+        <h2>Grand Total: ₹<span id="grandTotal">0</span></h2>
+        <button onclick="showSummary()" class="btn-primary">
+            <i class="fas fa-shopping-cart"></i> Proceed to Checkout
+        </button>
+    </div>
+</section>
+
+<section id="summaryPage" style="display: none; padding: 50px; text-align: center; background: #fff;">
+    <h1 style="color: #683300; margin-bottom: 30px;"><i class="fas fa-file-invoice"></i> Order Summary</h1>
+    
+    <div class="summary-container" style="max-width: 800px; margin: 0 auto;">
+        <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
+            <thead>
+                <tr style="background: #683300; color: white;">
+                    <th style="padding: 15px; text-align: left;">Item Name</th>
+                    <th style="padding: 15px;">Price</th>
+                    <th style="padding: 15px;">Qty</th>
+                    <th style="padding: 15px;">Total</th>
+                </tr>
+            </thead>
+            <tbody id="summaryBody"></tbody>
+        </table>
+        <h2 style="text-align: right; color: #683300; padding-right: 20px; margin-bottom: 30px;">Final Amount: ₹<span id="summaryTotal">0</span></h2>
+        
+        <div style="background: #fdfaf7; padding: 20px; border-radius: 10px; border: 1px solid #ffebd7; text-align: left; margin-bottom: 30px;">
+            <label style="font-weight: bold; color: #683300; display: block; margin-bottom: 10px;">
+                <i class="fas fa-map-marker-alt"></i> ડિલિવરી માટેનું સરનામું (Delivery Address): <span style="color: red;">*</span>
+            </label>
+            <textarea id="deliveryAddress" rows="3" placeholder="તમારું પૂરું સરનામું, સોસાયટી, શેરી નંબર અને સીટીનું નામ અહીં લખો..." style="width: 100%; padding: 12px; border-radius: 8px; border: 2px solid #FFCFA2; font-family: inherit; outline: none; resize: vertical;" required></textarea>
+        </div>
+    </div>
+
+    <div class="summary-buttons">
+        <button onclick="goBack()" class="btn-back" id="backBtn">
+            <i class="fas fa-arrow-left"></i> Go Back
+        </button>
+        <button onclick="confirmOrder()" class="btn-confirm" id="confirmBtn">
+            <i class="fas fa-check-circle"></i> Confirm Order
+        </button>
+    </div>
+
+    <!-- પ્રોગ્રેસ બાર કન્ટેનર -->
+    <div style="max-width: 800px; margin: 20px auto;">
+        <div id="progressContainer">
+            <div id="progressBar">0%</div>
+        </div>
+    </div>
+</section>
+
+<script>
+let cartItems = [];
+
+function addItemToCart() {
+    const select = document.getElementById('mainItemSelect');
+    const qtyInput = document.getElementById('mainItemQty');
+    
+    if (select.value === "") {
+        alert("મહેરબાની કરીને પહેલા કોઈ વાનગી પસંદ કરો!");
+        return;
+    }
+
+    const selectedOption = select.options[select.selectedIndex];
+    const name = selectedOption.getAttribute('data-name');
+    const price = parseInt(selectedOption.value);
+    const qty = parseInt(qtyInput.value);
+
+    if (qty <= 0 || isNaN(qty)) {
+        alert("મહેરબાની કરીને સાચી ક્વોન્ટિટી નાખો!");
+        return;
+    }
+
+    const existingItem = cartItems.find(item => item.name === name);
+    if (existingItem) {
+            existingItem.quantity += qty;
+            existingItem.total = existingItem.quantity * existingItem.price;
+    } else {
+        cartItems.push({
+            name: name,
+            price: price,
+            quantity: qty,
+            total: price * qty
+        });
+    }
+
+    select.value = "";
+    qtyInput.value = 1;
+
+    renderCartTable();
+    // persist to localStorage so /cart (client) shows items, then also notify server
+    try {
+        localStorage.setItem('cart', JSON.stringify(cartItems));
+    } catch (e) {}
+    // persist to server-side session/cart and open cart page
+    fetch("{{ url_for('add_to_cart') }}", {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: name, price: price, quantity: qty })
+    })
+    .then(res => res.json())
+    .then(data => {
+        window.location.href = "{{ url_for('cart') }}";
+    })
+    .catch(err => {
+        // still navigate to cart even if server call fails
+        window.location.href = "{{ url_for('cart') }}";
+    });
+}
+
+function renderCartTable() {
+    const cartBody = document.getElementById('cartBody');
+    const cartTableBox = document.getElementById('cartTableBox');
+    cartBody.innerHTML = "";
+
+    if (cartItems.length === 0) {
+        cartTableBox.style.display = 'none';
+        document.getElementById('grandTotal').innerText = 0;
+        return;
+    }
+
+    cartTableBox.style.display = 'block';
+    let grandTotal = 0;
+
+    cartItems.forEach((item, index) => {
+        grandTotal += item.total;
+        cartBody.innerHTML += `
+            <tr style="border-bottom: 1px solid #eee;">
+                <td style="padding: 12px; text-align: left; color: #683300; font-weight:600;">${item.name}</td>
+                <td style="padding: 12px;">₹${item.price}</td>
+                <td style="padding: 12px;">${item.qty}</td>
+                <td style="padding: 12px; font-weight: bold;">₹${item.total}</td>
+                <td style="padding: 12px;">
+                    <button onclick="removeItem(${index})" style="background: #ff4d4d; color: white; border: none; padding: 5px 12px; border-radius: 5px; cursor: pointer;">
+                        <i class="fas fa-trash-alt"></i> Delete
+                    </button>
+                </td>
+            </tr>
+        `;
+    });
+
+    document.getElementById('grandTotal').innerText = grandTotal;
+}
+
+function removeItem(index) {
+    cartItems.splice(index, 1);
+    renderCartTable();
+}
+
+function showSummary() {
+    if (cartItems.length === 0) {
+        alert("મહેરબાની કરીને ઓર્ડરમાં ઓછામાં ઓછી એક વાનગી ઉમેરો!");
+        return;
+    }
+
+    const summaryBody = document.getElementById('summaryBody');
+    summaryBody.innerHTML = "";
+    let grandTotal = 0;
+    
+    cartItems.forEach(item => {
+        grandTotal += item.total;
+        summaryBody.innerHTML += `
+            <tr style="border-bottom: 1px solid #eee;">
+                <td style="padding: 12px; text-align: left;">${item.name}</td>
+                <td style="padding: 12px;">₹${item.price}</td>
+                <td style="padding: 12px;">${item.qty}</td>
+                <td style="padding: 12px; font-weight: bold;">₹${item.total}</td>
+            </tr>
+        `;
+    });
+
+    document.getElementById('summaryTotal').innerText = grandTotal;
+    document.getElementById('orderPage').style.display = 'none';
+    document.getElementById('summaryPage').style.display = 'block';
+    window.scrollTo(0,0);
+}
+
+function goBack() {
+    document.getElementById('orderPage').style.display = 'block';
+    document.getElementById('summaryPage').style.display = 'none';
+}
+
+function confirmOrder() {
+    if (cartItems.length === 0) return;
+
+    const address = document.getElementById('deliveryAddress').value.trim();
+    if (address === "") {
+        alert("મહેરબાની કરીને ડિલિવરી માટેનું સરનામું લખો!");
+        document.getElementById('deliveryAddress').focus();
+        return;
+    }
+    
+    // બટન્સ છુપાવી દો અને પ્રોગ્રેસ બાર ચાલુ કરો
+    document.getElementById('confirmBtn').style.display = 'none';
+    document.getElementById('backBtn').style.display = 'none';
+    document.getElementById('progressContainer').style.display = 'block';
+
+    let elem = document.getElementById('progressBar');
+    let width = 0;
+    let interval = setInterval(frame, 25); // આશરે 2.5 સેકન્ડમાં પ્રોગ્રેસ પૂરો થશે
+
+    function frame() {
+        if (width >= 100) {
+            clearInterval(interval);
+            
+            // પ્રોગ્રેસ પૂરો થયા પછી સર્વર પર ડેટા મોકલવો
+            const grandTotal = document.getElementById('summaryTotal').innerText;
+            const orderData = {
+                total_price: grandTotal,
+                address: address,
+                items: cartItems
+            };
+
+            fetch('/place_order', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(orderData)
+            })
+            .then(res => {
+                if (res.ok) return res.json();
+                throw new Error("Order failed");
+            })
+                .then(data => {
+                alert("તમારો ઓર્ડર સફળતાપૂર્વક લેવાઈ ગયો છે!");
+                // show the user their orders page after placing an order
+                window.location.href = "{{ url_for('my_orders') }}";
+            })
+            .catch(err => {
+                alert("ઓર્ડર સબમિટ કરવામાં ભૂલ આવી છે.");
+                location.reload();
+            });
+
+        } else {
+            width++;
+            elem.style.width = width + '%';
+            elem.innerText = width + '%';
+        }
+    }
+}
+</script>
+
+{% include '_footer.html' %}
+</body>
+</html>

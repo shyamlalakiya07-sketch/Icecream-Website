@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}{% endblock %} | 🍦Ice cream Delights</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        :root { --primary: #683300; --light: #f4f4f4; }
+        body { display: flex; margin: 0; font-family: sans-serif; background: var(--light); }
+        .sidebar { width: 250px; height: 100vh; background: var(--primary); color: white; position: fixed; padding: 20px; }
+        .sidebar a { color: white; text-decoration: none; display: block; padding: 10px; margin: 5px 0; border-radius: 5px; }
+        .sidebar a:hover { background: rgba(255,255,255,0.1); }
+        .content { margin-left: 290px; padding: 30px; width: 100%; }
+        .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h2>🍦Ice cream Admin</h2>
+        <hr>
+        <a href="{{ url_for('admin_dashboard') }}">📊 Dashboard</a>
+        <a href="{{ url_for('admin_analytics') }}">📈 Analytics & Reports</a>
+        <a href="{{ url_for('admin_messages') }}">📩 Customer Messages</a>
+        <a href="{{ url_for('add_product') }}">➕ Add Product</a>
+        <a href="{{ url_for('order_history') }}">📜 Order History</a>
+        <a href="{{ url_for('manage_users') }}">👥 Manage Users</a>
+        <a href="{{ url_for('manage_tables') }}">🍽️ Table Management</a>
+        <a href="/">🏠 View Website</a>
+        <br>
+        <a href="{{ url_for('logout') }}" style="border: 1px solid white; text-align: center;">Logout</a>
+    </div>
+
+    <!-- જો તમે ઉપાય ૨ વાપરતા હોવ તો ઉપરની લાઈન કાઢી નાખો અને સીધો pending_count વાપરો -->
+<a href="{{ url_for('admin_orders') }}">
+    Orders 
+    {% if pending_count > 0 %}
+        <span style="background: red; color: white; border-radius: 50%; padding: 2px 6px;">{{ pending_count }}</span>
+    {% endif %}
+</a>
+    <div class="content">
+        {% block content %}{% endblock %}
+    </div>
+
+    <script>
+        // Prevent Back Button cache loading after logout
+        window.addEventListener('pageshow', function (event) {
+            if (event.persisted || (performance.navigation && performance.navigation.type === 2)) {
+                window.location.reload();
+            }
+        });
+    </script>
+</body>
+</html>

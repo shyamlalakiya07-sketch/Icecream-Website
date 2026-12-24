@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <title>Bill Receipt - Table #{{ booking.table_no }}</title>
+    <style>
+        body { font-family: 'Courier New', Courier, monospace; width: 300px; margin: 0 auto; padding: 10px; }
+        .text-center { text-align: center; }
+        .border-line { border-top: 1px dashed #000; margin: 10px 0; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+        th, td { text-align: left; padding: 4px 0; }
+        .text-right { text-align: right; }
+        @media print {
+            .no-print { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="no-print" style="margin-bottom: 15px; text-align: center;">
+        <button onclick="window.print()" style="background: #27ae60; color: white; border: none; padding: 10px 20px; font-weight: bold; cursor: pointer;">🖨️ Print Receipt</button>
+    </div>
+
+    <div class="text-center">
+        <h2 style="margin: 0;">ICE CREAM PARLOR</h2>
+        <p style="margin: 5px 0; font-size: 0.8rem;">Delicious Ice Creams & Desserts</p>
+        <p style="margin: 0; font-size: 0.8rem;">Ph: +91 98765 43210</p>
+    </div>
+
+    <div class="border-line"></div>
+
+    <div style="font-size: 0.85rem;">
+        <div><strong>Table No:</strong> #{{ booking.table_no }}</div>
+        <div><strong>Customer:</strong> {{ booking.name }}</div>
+        <div><strong>Date:</strong> {{ booking.date_ordered.strftime('%d-%m-%Y %H:%M') if booking.date_ordered else '-' }}</div>
+    </div>
+
+    <div class="border-line"></div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Item</th>
+                <th class="text-center">Qty</th>
+                <th class="text-right">Price</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+            <tr>
+                <td>{{ item.name }}</td>
+                <td class="text-center">{{ item.quantity }}</td>
+                <td class="text-right">₹{{ "%.2f"|format(item.total|float) }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="3" class="text-center">No items found</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="border-line"></div>
+
+    <div style="display: flex; justify-content: space-between; font-weight: bold; font-size: 1.1rem;">
+        <span>TOTAL:</span>
+        <span>₹{{ "%.2f"|format(booking.total_price or 0.0) }}</span>
+    </div>
+
+    <div class="border-line"></div>
+
+    <div class="text-center" style="font-size: 0.8rem; margin-top: 15px;">
+        <p>Thank you for visiting!</p>
+        <p>Have a great day! 😊</p>
+    </div>
+
+</body>
+</html>

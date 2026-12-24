@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sunday Special Offers | Ice Cream Delights</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='sunday_offers.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="page-animate page-sunday-offers">
+
+    <header>
+        <h1><i class="fas fa-star"></i> Sunday Special Ice Cream Offers</h1>
+        <p>માત્ર રવિવાર માટેની ખાસ આઈસક્રીમ ઓફર્સ અને ડિસ્કાઉન્ટ!</p>
+        <a href="{{ url_for('explore') }}" class="back-btn">← Back to Offers</a>
+    </header>
+    <div class="floating-bg-icons">
+        <i class="fas fa-ice-cream" style="top: 8%; left: 4%; animation-duration: 6s; font-size: 3rem;"></i>
+        <i class="fas fa-ice-cream" style="top: 15%; left: 25%; animation-duration: 7s; font-size: 2.2rem;"></i>
+        <i class="fas fa-ice-cream" style="top: 25%; left: 70%; animation-duration: 8s; font-size: 2.8rem;"></i>
+        <i class="fas fa-ice-cream" style="top: 40%; left: 12%; animation-duration: 6.5s; font-size: 2.5rem;"></i>
+        <i class="fas fa-ice-cream" style="top: 60%; left: 85%; animation-duration: 7.5s; font-size: 3.2rem;"></i>
+        <i class="fas fa-ice-cream" style="bottom: 10%; left: 30%; animation-duration: 9s; font-size: 2.7rem;"></i>
+        <i class="fas fa-ice-cream" style="bottom: 20%; left: 60%; animation-duration: 8.5s; font-size: 2.4rem;"></i>
+        <i class="fas fa-utensils" style="top: 12%; right: 15%; animation-duration: 7.5s; font-size: 2rem;"></i>
+        <i class="fas fa-utensils" style="top: 50%; left: 45%; animation-duration: 8.5s; font-size: 2.2rem;"></i>
+        <i class="fas fa-heart" style="bottom: 15%; left: 8%; animation-duration: 6.5s; font-size: 2.2rem;"></i>
+        <i class="fas fa-heart" style="top: 30%; right: 8%; animation-duration: 7.2s; font-size: 2.5rem;"></i>
+        <i class="fas fa-cookie-bite" style="top: 75%; left: 20%; animation-duration: 8s; font-size: 2.6rem;"></i>
+        <i class="fas fa-cookie-bite" style="top: 20%; left: 45%; animation-duration: 6.8s; font-size: 2.3rem;"></i>
+        <i class="fas fa-mug-hot" style="bottom: 35%; right: 12%; animation-duration: 9s; font-size: 2.4rem;"></i>
+        <i class="fas fa-star" style="top: 45%; right: 30%; animation-duration: 6s; font-size: 2rem;"></i>
+        <i class="fas fa-candy-cane" style="bottom: 8%; right: 35%; animation-duration: 8.2s; font-size: 2.5rem;"></i>
+    </div>
+
+    <div class="container">
+        
+        <!-- Offer Card 1 -->
+        <div class="card">
+            <h2>Sunday Sundae Combo</h2>
+            <div class="price">₹199 Only</div>
+            <ul>
+                <li>2x Royal Sundae Bowls</li>
+                <li>Extra Choco Fudge Topping</li>
+                <li>Fresh Roasted Nuts & Cherry</li>
+                <li>Crunchy Waffles</li>
+            </ul>
+            <div class="offer">Free Extra Scoop on Top</div>
+            <button class="order-btn">
+                <a href="{{ url_for('order_special', item_name='Sunday Sundae Combo', price=199) }}" 
+                   class="btn" onclick="return confirm('શું તમે આ Sunday Sundae Combo ઓર્ડર કરવા માંગો છો?')">
+                   Order Now
+                </a>
+            </button>
+        </div>
+
+        <!-- Offer Card 2 -->
+        <div class="card">
+            <h2>Family Tub Delight (1L)</h2>
+            <div class="price">₹299 Only</div>
+            <ul>
+                <li>1 Litre Premium Party Pack</li>
+                <li>Flavors: Rajbhog / Roasted Almond</li>
+                <li>Includes 5 Waffle Cones</li>
+                <li>Serves 4-6 Persons</li>
+            </ul>
+            <div class="offer"> Flat 15% OFF for Families</div>
+            <button class="order-btn">
+                <a href="{{ url_for('order_special', item_name='Family Tub Delight (1L)', price=299) }}" 
+                   class="btn" onclick="return confirm('શું તમે આ Family Tub Pack ઓર્ડર કરવા માંગો છો?')">
+                   Order Now
+                </a>
+            </button>
+        </div>
+
+        <!-- Offer Card 3 -->
+        <div class="card">
+            <h2>Sip & Scoop Shake Combo</h2>
+            <div class="price">₹179 Only</div>
+            <ul>
+                <li>1x Thick Chocolate/Thandai Shake</li>
+                <li>1x Double Scoop Cone</li>
+                <li>Whipped Cream Topping</li>
+            </ul>
+            <div class="offer">Free Choco Lava Shot</div>
+            <button class="order-btn">
+                <a href="{{ url_for('order_special', item_name='Sip & Scoop Shake Combo', price=179) }}" 
+                   class="btn" onclick="return confirm('શું તમે આ Shake Combo ઓર્ડર કરવા માંગો છો?')">
+                   Order Now
+                </a>
+            </button>
+        </div>
+
+        <!-- Offer Card 4 -->
+        <div class="card">
+            <h2>Cone & Cup Bonanza</h2>
+            <div class="price">₹149 Only</div>
+            <ul>
+                <li>1x Special Loaded Waffle Cone</li>
+                <li>1x Dryfruit Ice Cream Cup</li>
+                <li>Choco Chips & Sprinkles</li>
+            </ul>
+            <div class="offer">Buy 2 Combos Get 1 Scoop Free</div>
+            <button class="order-btn">
+                <a href="{{ url_for('order_special', item_name='Cone & Cup Bonanza', price=149) }}" 
+                   class="btn" onclick="return confirm('શું તમે આ Cone & Cup Bonanza ઓર્ડર કરવા માંગો છો?')">
+                   Order Now
+                </a>
+            </button>
+        </div>
+
+    </div>
+
+{% include '_footer.html' %}
+</body>
+</html>

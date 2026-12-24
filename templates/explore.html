@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special Offers |Ice Cream Delights</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='Explore.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="page-animate page-explore">
+    <div class="floating-bg-icons">
+        <i class="fas fa-ice-cream" style="top: 8%; left: 4%; animation-duration: 6s; font-size: 3rem;"></i>
+        <i class="fas fa-ice-cream" style="top: 15%; left: 25%; animation-duration: 7s; font-size: 2.2rem;"></i>
+        <i class="fas fa-ice-cream" style="top: 25%; left: 70%; animation-duration: 8s; font-size: 2.8rem;"></i>
+        <i class="fas fa-ice-cream" style="top: 40%; left: 12%; animation-duration: 6.5s; font-size: 2.5rem;"></i>
+        <i class="fas fa-ice-cream" style="top: 60%; left: 85%; animation-duration: 7.5s; font-size: 3.2rem;"></i>
+        <i class="fas fa-ice-cream" style="bottom: 10%; left: 30%; animation-duration: 9s; font-size: 2.7rem;"></i>
+        <i class="fas fa-ice-cream" style="bottom: 20%; left: 60%; animation-duration: 8.5s; font-size: 2.4rem;"></i>
+        <i class="fas fa-utensils" style="top: 12%; right: 15%; animation-duration: 7.5s; font-size: 2rem;"></i>
+        <i class="fas fa-utensils" style="top: 50%; left: 45%; animation-duration: 8.5s; font-size: 2.2rem;"></i>
+        <i class="fas fa-heart" style="bottom: 15%; left: 8%; animation-duration: 6.5s; font-size: 2.2rem;"></i>
+        <i class="fas fa-heart" style="top: 30%; right: 8%; animation-duration: 7.2s; font-size: 2.5rem;"></i>
+        <i class="fas fa-cookie-bite" style="top: 75%; left: 20%; animation-duration: 8s; font-size: 2.6rem;"></i>
+        <i class="fas fa-cookie-bite" style="top: 20%; left: 45%; animation-duration: 6.8s; font-size: 2.3rem;"></i>
+        <i class="fas fa-mug-hot" style="bottom: 35%; right: 12%; animation-duration: 9s; font-size: 2.4rem;"></i>
+        <i class="fas fa-star" style="top: 45%; right: 30%; animation-duration: 6s; font-size: 2rem;"></i>
+        <i class="fas fa-candy-cane" style="bottom: 8%; right: 35%; animation-duration: 8.2s; font-size: 2.5rem;"></i>
+    </div>
+
+    <header class="header">
+        <div class="logo">
+           <h1 class="header__title"> 🍦Ice cream <span>Delights</span></h1>
+        </div>
+        <nav>
+            <ul class="header__menus">
+                <li><a href="{{ url_for('index') }}">Home</a></li>
+                <li><a href="{{ url_for('menu') }}">Menu</a></li>
+                <li><a href="{{ url_for('order') }}">Order</a></li>
+                <li><a href="{{ url_for('contact') }}">Contact</a></li>
+                <li><a href="{{ url_for('about') }}">About Us</a></li>
+            </ul>
+        </nav>
+    </header>
+   
+    <section class="section-menu">
+        <h2 class="section-title">Special Offers</h2>
+
+        <div class="menu-box">
+            <div class="menu-card">
+                <i class="fas fa-calendar-day icon-offer"></i>
+                <h3>Sunday Special Offers</h3> 
+                <p>દરેક રવિવારે સ્પેશિયલ ૨૦% ડિસ્કાઉન્ટ!</p>
+               <a href="{{ url_for('sunday_offers') }}" class="primary-button">SEE MENU</a>
+            </div>
+
+            <div class="menu-card">
+                <i class="fas fa-om icon-offer"></i>
+                <h3>Festival Special Offers</h3>
+                <p>તહેવારોના સમયે અમારી ખાસ મીઠાઈઓ અને વાનગીઓ.</p>
+              <a href="{{ url_for('festival_offers') }}" class="primary-button">SEE MENU</a>
+            </div>
+
+            <div class="menu-card">
+                <i class="fas fa-birthday-cake icon-offer"></i>
+                <h3>Birthday Special Offers</h3>
+                <p>તમારા જન્મદિવસે Icecream Delight તરફથી ખાસ સરપ્રાઈઝ!</p>
+                <a href="{{ url_for('birthday_offers') }}" class="primary-button">SEE MENU</a>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 40px;">
+            <a href="{{ url_for('index') }}" class="back-link">← Back to Home</a>
+        </div>
+    </section>
+
+{% include '_footer.html' %}
+</body>
+</html>

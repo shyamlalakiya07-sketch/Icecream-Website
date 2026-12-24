@@ -1,0 +1,135 @@
+/* ૧. બેઝિક સેટિંગ્સ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    list-style: none;
+    text-decoration: none;
+}
+
+body {
+    background-color: #fff7f0;
+    min-height: 100vh;
+}
+
+
+/* ૨. હેડર (Navigation) */
+.header {
+    background: rgba(255, 255, 255, 0.95); /* થોડું પારદર્શક સફેદ */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 8%;
+    height: 80px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header__title {
+    font-size: 24px; /* લોગોની સાઈઝ પ્રોપર કરી */
+    font-weight: 700;
+    color: #FFA955;
+}
+
+.header__title span {
+    color: #683300;
+}
+
+.header__menus {
+    display: flex;
+    gap: 20px;
+    font-size: 15px;
+}
+
+.header__menus li a {
+    color: #683300;
+    font-weight: 600;
+    transition: 0.3s;
+    padding: 6px 12px;
+    border-radius: 4px;
+}
+
+/* માઉસ ઉપર લઈ જવાથી અને એક્ટિવ પેજ પર બેકગ્રાઉન્ડ ઇફેક્ટ આવશે */
+.header__menus li a:hover, .header__menus li a.active {
+    color: white;
+    background: #FFA955;
+}
+
+
+/* ૩. મેનુ સેક્શન અને કાર્ડ્સ */
+.section-menus {
+    padding: 50px 5%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* કાર્ડ્સને આપમેળે ગોઠવશે */
+    gap: 60px;
+    justify-items: center;
+}
+
+.section-menus__cards {
+    background-color: white;
+    border: 2px solid #FFCFA2;
+    border-radius: 20px;
+    padding: 20px;
+    width: 320px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.section-menus__cards:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.section-title {
+    font-size: 22px;
+    margin-bottom: 15px;
+    color: #FFA955;
+}
+
+.section-title span {
+    color: #683300;
+}
+
+.section-menus__card-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover; /* ઈમેજ કાર્ડમાં વ્યવસ્થિત ફિટ થશે */
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+
+/* ૪. બટન સ્ટાઇલ */
+.primary-button {
+    display: inline-block;
+    background-color: #FFA955;
+    color: white !important;
+    padding: 10px 25px;
+    border-radius: 8px;
+    font-weight: 600;
+    border: none;
+    transition: 0.3s;
+}
+
+.primary-button:hover {
+    background-color: #683300;
+}
+
+.primary-button a {
+    color: white;
+}
+
+/* ૫. મોબાઈલ રિસ્પોન્સિવ */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        height: auto;
+    }
+    .header__menus {
+        margin-top: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}

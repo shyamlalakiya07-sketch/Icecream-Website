@@ -1,0 +1,58 @@
+{% extends "admin/admin_base.html" %}
+{% block title %}Add Product{% endblock %}
+
+{% block content %}
+<div class="card" style="background: #fff; padding: 25px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); max-width: 600px; margin: auto;">
+    <h2 style="margin-bottom: 20px; color: #333;"><i class="fas fa-plus-circle"></i> Add New Menu Item</h2>
+    
+    <form method="POST" enctype="multipart/form-data">
+        <!-- Item Name -->
+        <div style="margin-bottom: 15px;">
+            <label style="font-weight: bold; color: #555;">Item Name:</label><br>
+            <input type="text" name="pname" style="width:100%; padding:10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;" placeholder="e.g. Vanilla Icecream" required>
+        </div>
+
+        <!-- Description -->
+        <div style="margin-bottom: 15px;">
+            <label style="font-weight: bold; color: #555;">Description (વર્ણન):</label><br>
+            <textarea name="description" rows="3" style="width:100%; padding:10px; border: 1px solid #ccc; border-radius: 4px; font-family: inherit; box-sizing: border-box;" placeholder="e.g. Delicious creamy vanilla ice cream made with real milk and vanilla beans..."></textarea>
+        </div>
+        
+        <!-- Category -->
+        <div style="margin-bottom: 15px;">
+            <label style="font-weight: bold; color: #555;">Category:</label><br>
+            <select name="category" style="width:100%; padding:10px; border: 1px solid #ccc; border-radius: 4px; background: #fff; box-sizing: border-box;">
+                <option value="Icecream">ICECREAM FLAVOURS</option>
+                <option value="Sundaes">SUNDAES</option>
+                <option value="Cups & Cones">ICECREAM CUPS & CONES</option>
+                <option value="Milkshakes">MILKSHAKES</option>
+                <option value="Special Desserts">SPECIAL DESSERTS</option>
+                <option value="Lassi">LASSI</option>
+            </select>
+        </div>
+        
+        <!-- Price -->
+        <div style="margin-bottom: 15px;">
+            <label style="font-weight: bold; color: #555;">Price (₹):</label><br>
+            <input type="number" name="price" style="width:100%; padding:10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;" placeholder="90" required>
+        </div>
+
+        <!-- Initial Stock Quantity -->
+        <div style="margin-bottom: 15px;">
+            <label style="font-weight: bold; color: #555;">Initial Stock (જથ્થો - ક્વાન્ટિટી):</label><br>
+            <input type="number" name="stock" value="100" min="0" style="width:100%; padding:10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;" placeholder="100" required>
+        </div>
+
+        <!-- Multiple Images Upload -->
+        <div style="margin-bottom: 20px;">
+            <label style="font-weight: bold; color: #555;">Product Images (Multiple select કરી શકાય):</label><br>
+            <input type="file" name="pimages" accept="image/*" multiple style="width:100%; padding:10px; border: 1px solid #ccc; border-radius: 4px; background: #f9f9f9; box-sizing: border-box;" required>
+        </div>
+        
+        <!-- Submit Button -->
+        <button type="submit" style="background: #683300; color:white; padding:12px 25px; border:none; border-radius:5px; cursor:pointer; font-weight: bold; width: 100%; font-size: 16px;">
+            <i class="fas fa-plus"></i> Add to Menu
+        </button>
+    </form>
+</div>
+{% endblock %}
