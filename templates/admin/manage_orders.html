@@ -40,7 +40,10 @@
                         {% if o.status != 'Confirmed' %}
                             <a href="{{ url_for('confirm_order', id=o.id) }}" class="btn btn-confirm">Confirm</a>
                         {% endif %}
-                        <a href="{{ url_for('delete_user_order', id=o.id) }}" class="btn btn-delete" onclick="return confirm('ડિલીટ કરવું છે?')">Delete</a>
+                        <form action="{{ url_for('delete_user_order', id=o.id) }}" method="POST" style="display:inline;" onsubmit="return confirm('ડિલીટ કરવું છે?')">
+                            <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+                            <button type="submit" class="btn btn-delete">Delete</button>
+                        </form>
                     </td>
                 </tr>
                 {% endfor %}

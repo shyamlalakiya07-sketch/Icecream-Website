@@ -171,7 +171,10 @@
         </nav>
         <div class="auth-buttons">
             <span style="color: #FFA955; font-weight: bold; margin-right: 15px;"><i class="fas fa-user-circle"></i> {{ session.get('user') }}</span>
-            <a href="{{ url_for('logout') }}" style="background: #e74c3c; color:white; padding:8px 15px; border-radius:5px; text-decoration: none;">Logout</a>
+            <form action="{{ url_for('logout') }}" method="POST" style="display:inline;">
+                <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" style="background:#e74c3c;color:white;padding:8px 15px;border-radius:5px;border:none;cursor:pointer;">Logout</button>
+            </form>
         </div>
     </header>
 
@@ -185,6 +188,7 @@
             <h3>{{ user.username if user and user.username else session.get('user', 'User') }}</h3>
             
             <form action="{{ url_for('update_profile') }}" method="POST" id="profileForm">
+                <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
                 <div class="form-group">
                     <label>Username / Name:</label>
                     <input type="text" name="username" id="field-user" value="{{ user.username if user and user.username else session.get('user', '') }}" readonly required>
@@ -239,7 +243,10 @@
                                     </div>
                                     <p style="margin: 3px 0; font-size: 13px;"><strong>Items:</strong> {{ b.items_json if b.items_json else 'Online Order' }}</p>
                                     <p style="margin: 3px 0; font-size: 13px; color: #27ae60;"><strong>Total:</strong> ₹{{ "%.2f"|format(b.total_price|float) if b.total_price else "0.00" }}</p>
-                                    <a href="{{ url_for('delete_user_order', id=b.id) }}" class="btn-delete" onclick="return confirm('આ ઓર્ડર ડિલીટ કરવો છે?')">Delete</a>
+                                    <form action="{{ url_for('delete_user_order', id=b.id) }}" method="POST" style="display:inline;" onsubmit="return confirm('આ ઓર્ડર ડિલીટ કરવો છે?')">
+                                        <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+                                        <button type="submit" class="btn-delete">Delete</button>
+                                    </form>
                                 </div>
                             {% endif %}
                         {% endfor %}
@@ -272,7 +279,10 @@
                                         </span>
                                     </div>
                                     <p style="margin: 3px 0; font-size: 13px; color: #d35400;"><strong>Bill Amount:</strong> ₹{{ "%.2f"|format(b.total_price|float) if b.total_price else "0.00" }}</p>
-                                    <a href="{{ url_for('delete_user_order', id=b.id) }}" class="btn-delete" onclick="return confirm('આ બુકિંગ ડિલીટ કરવું છે?')">Delete</a>
+                                    <form action="{{ url_for('delete_user_order', id=b.id) }}" method="POST" style="display:inline;" onsubmit="return confirm('આ બુકિંગ ડિલીટ કરવું છે?')">
+                                        <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+                                        <button type="submit" class="btn-delete">Delete</button>
+                                    </form>
                                 </div>
                             {% endif %}
                         {% endfor %}

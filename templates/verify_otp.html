@@ -137,12 +137,14 @@
     {% endwith %}
 
     <form action="{{ url_for('verify_otp') }}" method="POST">
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
         <input type="text" name="otp" required placeholder="Enter OTP" maxlength="6">
         <button type="submit">Verify OTP</button>
     </form>
 
     <div class="resend-container">
         <form action="{{ url_for('resend_otp') }}" method="POST" style="display: inline;">
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
             <span>Didn't receive OTP? </span>
             <button type="submit" class="btn-link">Resend OTP</button>
         </form>

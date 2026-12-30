@@ -6,13 +6,15 @@ import smtplib
 import sqlite3
 import hashlib
 import hmac
+import re
+import secrets
 from dotenv import load_dotenv
 from sqlalchemy import func
 from datetime import datetime, timedelta
 from functools import wraps
 from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
-from flask import redirect, url_for, flash, request
+from flask import redirect, url_for, flash, request, make_response
 
 from flask import (
     Flask, render_template, request, redirect, 
@@ -32,7 +34,13 @@ except ImportError:
 
 # ------------------ APP SETUP ------------------
 app = Flask(__name__)
-app.secret_key = "_Ice_Cream_Delights_secure_key_2026"
+app.secret_key = os.environ.get("SECRET_KEY", "dev-only-change-me")
+app.config.update(
+    SESSION_COOKIE_HTTPONLY=True,
+    SESSION_COOKIE_SAMESITE="Lax",
+    SESSION_COOKIE_SECURE=os.environ.get("SESSION_COOKIE_SECURE", "true").lower() == "true",
+    PERMANENT_SESSION_LIFETIME=timedelta(hours=12),
+)
 
 UPLOAD_FOLDER = 'static/Icecream'
 app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
@@ -42,7 +50,13 @@ os.makedirs(os.path.join(app.root_path, UPLOAD_FOLDER), exist_ok=True)
 
 # Database configuration
 basedir = os.path.abspath(os.path.dirname(__file__))
-app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///' + os.path.join(basedir, 'maruti.db')
+database_url = os.environ.get("DATABASE_URL")
+if database_url:
+    if database_url.startswith("postgres://"):
+        database_url = database_url.replace("postgres://", "postgresql://", 1)
+    app.config["SQLALCHEMY_DATABASE_URI"] = database_url
+else:
+    app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///" + os.path.join(basedir, "maruti.db")
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
 db = SQLAlchemy(app)
@@ -57,9 +71,9 @@ if razorpay is not None and RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET:
     razorpay_client = razorpay.Client(auth=(RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET))
 
 # ------------------ EMAIL CONFIGURATION ------------------
-SENDER_EMAIL = "icecreamdelight29@gmail.com"
-SENDER_PASSWORD = "wrvmxisohnpeofuo"
-ADMIN_EMAIL = "icecreamdelight29@gmail.com"
+SENDER_EMAIL = os.environ.get("SENDER_EMAIL", "")
+SENDER_PASSWORD = os.environ.get("SENDER_PASSWORD", "")
+ADMIN_EMAIL = os.environ.get("ADMIN_EMAIL", SENDER_EMAIL)
 
 def send_email_otp(receiver_email, otp_code):
     try:
@@ -515,14 +529,69 @@ def add_header(response):
     response.headers['Expires'] = '-1'
     return response
 
+@app.before_request
+def protect_admin_routes():
+    if request.path.startswith('/admin'):
+        if not session.get('is_admin'):
+            return redirect(url_for('login'))
+        user_id = session.get('user_id')
+        if user_id:
+            user = db.session.get(User, user_id)
+            if not user or not user.is_admin:
+                session.clear()
+                return redirect(url_for('login'))
+
 def login_required(f):
     @wraps(f)
     def decorated_function(*args, **kwargs):
-        if 'user' not in session:
+        if not session.get('user_id'):
             flash("મેહરબાની કરીને પહેલાં લોગિન કરો!")
             return redirect(url_for('login'))
         return f(*args, **kwargs)
     return decorated_function
+
+def admin_required(f):
+    @wraps(f)
+    def decorated_function(*args, **kwargs):
+        if not session.get('is_admin'):
+            flash("Administrator login required.", "error")
+            return redirect(url_for('login'))
+        user_id = session.get('user_id')
+        if user_id:
+            user = db.session.get(User, user_id)
+            if not user or not user.is_admin:
+                session.clear()
+                return redirect(url_for('login'))
+        return f(*args, **kwargs)
+    return decorated_function
+
+def generate_csrf_token():
+    token = session.get('_csrf_token')
+    if not token:
+        token = secrets.token_urlsafe(32)
+        session['_csrf_token'] = token
+    return token
+
+def validate_csrf_token():
+    supplied = request.form.get('_csrf_token') or request.headers.get('X-CSRF-Token')
+    expected = session.get('_csrf_token')
+    return bool(supplied and expected and hmac.compare_digest(supplied, expected))
+
+@app.context_processor
+def inject_csrf_token():
+    return {'csrf_token': generate_csrf_token}
+
+def hash_otp(otp):
+    return hmac.new(app.secret_key.encode(), otp.encode(), hashlib.sha256).hexdigest()
+
+def password_is_valid(password):
+    return (
+        isinstance(password, str)
+        and len(password) >= 8
+        and re.search(r'[A-Z]', password)
+        and re.search(r'[a-z]', password)
+        and re.search(r'\d', password)
+    )
 
 def auto_release_tables():
     active_bookings = Booking.query.filter_by(status='Confirmed').all()
@@ -552,167 +621,253 @@ def index():
 @app.route('/login', methods=['GET', 'POST'])
 def login():
     if request.method == 'POST':
-        email = request.form.get('email').strip().lower() # Space દૂર કરવા અને Lowercase કરવા
-        pwd = request.form.get('password')
+        if not validate_csrf_token():
+            flash("Your session expired. Please refresh and try again.", "error")
+            return redirect(url_for('login'))
 
-        # Hardcoded Admin Check
-        if email == "admin" and pwd == "admin":
-            session['user'] = "Administrator"
-            session['email'] = "admin@system.com"
-            session['is_admin'] = True
-            session['user_id'] = 0
-            return redirect(url_for('admin_dashboard'))
+        email = (request.form.get('email') or '').strip().lower()
+        pwd = request.form.get('password') or ''
+        admin_email = os.environ.get('ADMIN_EMAIL', '').strip().lower()
+        admin_password = os.environ.get('ADMIN_PASSWORD', '')
+
+        if admin_email and admin_password and hmac.compare_digest(email, admin_email):
+            if hmac.compare_digest(pwd, admin_password):
+                admin_user = User.query.filter_by(email=admin_email).first()
+                if not admin_user:
+                    admin_user = User(
+                        fullname='Administrator',
+                        email=admin_email,
+                        phone='',
+                        password=generate_password_hash(admin_password),
+                        is_admin=True,
+                    )
+                    db.session.add(admin_user)
+                else:
+                    admin_user.fullname = 'Administrator'
+                    admin_user.is_admin = True
+                db.session.commit()
+                session.clear()
+                session.permanent = True
+                session['user'] = admin_user.fullname
+                session['email'] = admin_user.email
+                session['is_admin'] = True
+                session['user_id'] = admin_user.id
+                session['_auth_id'] = secrets.token_urlsafe(32)
+                return redirect(url_for('admin_dashboard'))
 
         user = User.query.filter_by(email=email).first()
-        if user and (check_password_hash(user.password, pwd) or user.password == pwd):
-            session['user'] = user.fullname
-            session['email'] = user.email
-            session['is_admin'] = user.is_admin
-            session['user_id'] = user.id
-
-            # 📩 જે યુઝર લોગિન થયો છે તેના જ ઈમેઈલ આઈડી પર મોકલો
-            print(f"--- ATTEMPTING EMAIL TO: {user.email} ---")
-            status = send_user_welcome_email(user.email, user.fullname)
-            
-            if status:
-                print("--- EMAIL SENT SUCCESS ---")
+        if user and check_password_hash(user.password, pwd):
+            if not user.is_admin:
+                session.clear()
+                session.permanent = True
+                session['user'] = user.fullname
+                session['email'] = user.email
+                session['is_admin'] = False
+                session['user_id'] = user.id
+                session['_auth_id'] = secrets.token_urlsafe(32)
             else:
-                print("--- EMAIL FAILED TO SEND ---")
+                session.clear()
+                session.permanent = True
+                session['user'] = user.fullname
+                session['email'] = user.email
+                session['is_admin'] = True
+                session['user_id'] = user.id
+                session['_auth_id'] = secrets.token_urlsafe(32)
+
+            send_user_welcome_email(user.email, user.fullname)
 
             if user.is_admin:
                 return redirect(url_for('admin_dashboard'))
             return redirect(url_for('index'))
 
-        flash("ખોટો Email અથવા Password!")
+        flash("Invalid email or password.", "error")
     return render_template('loginpage.html')
 
-from flask import make_response
-
-@app.route('/logout')
+@app.route('/logout', methods=['POST'])
 def logout():
+    if not validate_csrf_token():
+        flash("Invalid logout request.", "error")
+        return redirect(url_for('index'))
+
     user_email = session.get('email', 'Unknown Email')
     user_name = session.get('user', 'User')
-    
-    # 📩 લોગઆઉટ એલર્ટ મોકલો
-    send_logout_alert_to_admin(user_email, user_name)
-    
-    # સેશન ક્લિયર કરો
+    if session.get('user_id'):
+        send_logout_alert_to_admin(user_email, user_name)
     session.clear()
-    
-    # બ્રાઉઝર કેશ કંટ્રોલ હેડર્સ સાથે લૉગિન પેજ પર રીડાયરેક્ટ કરો
+
     response = make_response(redirect(url_for('login')))
     response.headers["Cache-Control"] = "no-cache, no-store, must-revalidate"
     response.headers["Pragma"] = "no-cache"
     response.headers["Expires"] = "0"
-    
     return response
 
 @app.route('/forgot_password', methods=['GET', 'POST'])
 def forgot_password():
     if request.method == 'POST':
-        email = request.form.get('email')
+        if not validate_csrf_token():
+            flash("Your session expired. Please refresh and try again.", "error")
+            return redirect(url_for('forgot_password'))
+
+        email = (request.form.get('email') or '').strip().lower()
         user = User.query.filter_by(email=email).first()
-        
         if user:
-            otp = str(random.randint(100000, 999999))
-            user.otp = otp  
+            otp = f"{secrets.randbelow(1000000):06d}"
+            user.otp = hash_otp(otp)
             db.session.commit()
-            
             session['reset_email'] = email
+            session['otp_expires'] = (datetime.utcnow() + timedelta(minutes=10)).isoformat()
+            session['otp_verified'] = False
+            session['otp_attempts'] = 0
+            session['otp_resend_at'] = (datetime.utcnow() + timedelta(seconds=60)).isoformat()
             send_email_otp(email, otp)
-            
-            flash("તમારા ઈમેઈલ આઈડી પર OTP મોકલવામાં આવ્યો છે!", "success")
+
+            flash("A 6-digit OTP has been sent to your email.", "success")
             return redirect(url_for('verify_otp'))
-        else:
-            flash("આ ઈમેઈલ આઈડી રજીસ્ટર નથી!", "error")
-            
+
+        flash("If this email is registered, an OTP will be sent.", "error")
     return render_template('forgot_password.html')
 
 @app.route('/verify_otp', methods=['GET', 'POST'])
 def verify_otp():
     if 'reset_email' not in session:
         return redirect(url_for('forgot_password'))
-        
+
     if request.method == 'POST':
-        user_otp = request.form.get('otp')
+        if not validate_csrf_token():
+            flash("Your session expired. Please refresh and try again.", "error")
+            return redirect(url_for('verify_otp'))
+
+        expiry = datetime.fromisoformat(session.get('otp_expires', '2000-01-01T00:00:00'))
+        if datetime.utcnow() > expiry:
+            session.pop('reset_email', None)
+            session.pop('otp_expires', None)
+            session.pop('otp_verified', None)
+            flash("OTP expired. Please request a new one.", "error")
+            return redirect(url_for('forgot_password'))
+
+        attempts = session.get('otp_attempts', 0)
+        if attempts >= 5:
+            session.pop('reset_email', None)
+            session.pop('otp_expires', None)
+            flash("Too many incorrect attempts. Please request a new OTP.", "error")
+            return redirect(url_for('forgot_password'))
+
+        user_otp = (request.form.get('otp') or '').strip()
         email = session.get('reset_email')
         user = User.query.filter_by(email=email).first()
-        
-        if user and user.otp == user_otp:
-            flash("OTP વેરિફિકેશન સફળ થયું!", "success")
+        if user and user.otp and hmac.compare_digest(user.otp, hash_otp(user_otp)):
+            session['otp_verified'] = True
+            session['otp_attempts'] = 0
+            flash("OTP verified successfully.", "success")
             return redirect(url_for('reset_password'))
-        else:
-            flash("ખોટો OTP! ફરી પ્રયાસ કરો.", "error")
-            
+
+        session['otp_attempts'] = attempts + 1
+        flash("Invalid OTP. Try again.", "error")
+
     return render_template('verify_otp.html')
 
 @app.route('/resend_otp', methods=['POST'])
 def resend_otp():
+    if not validate_csrf_token():
+        flash("Your session expired. Please refresh and try again.", "error")
+        return redirect(url_for('forgot_password'))
+
     email = session.get('reset_email')
     if not email:
-        flash("સેશન પૂરું થઈ ગયું છે, ફરીથી ઈમેઈલ નાખો.", "error")
+        flash("Session expired. Enter your email again.", "error")
         return redirect(url_for('forgot_password'))
-        
+
+    resend_at = datetime.fromisoformat(session.get('otp_resend_at', '2000-01-01T00:00:00'))
+    if datetime.utcnow() < resend_at:
+        flash("Please wait before requesting another OTP.", "error")
+        return redirect(url_for('verify_otp'))
+
     user = User.query.filter_by(email=email).first()
     if user:
-        otp = str(random.randint(100000, 999999))
-        user.otp = otp
+        otp = f"{secrets.randbelow(1000000):06d}"
+        user.otp = hash_otp(otp)
         db.session.commit()
-        
+        session['otp_expires'] = (datetime.utcnow() + timedelta(minutes=10)).isoformat()
+        session['otp_verified'] = False
+        session['otp_attempts'] = 0
+        session['otp_resend_at'] = (datetime.utcnow() + timedelta(seconds=60)).isoformat()
         send_email_otp(email, otp)
-        flash("નવો OTP તમારા ઈમેઈલ પર મોકલી દેવામાં આવ્યો છે!", "success")
-        
     return redirect(url_for('verify_otp'))
 
 @app.route('/reset_password', methods=['GET', 'POST'])
 def reset_password():
-    if 'reset_email' not in session:
+    if not session.get('reset_email') or not session.get('otp_verified'):
         return redirect(url_for('forgot_password'))
-        
+
     if request.method == 'POST':
-        new_pwd = request.form.get('password')
-        confirm_pwd = request.form.get('confirm_password')
-        email = session.get('reset_email')
-        
-        if new_pwd != confirm_pwd:
-            flash("બંને પાસવર્ડ અલગ-અલગ છે! સરખા પાસવર્ડ નાખો.", "error")
+        if not validate_csrf_token():
+            flash("Your session expired. Please refresh and try again.", "error")
             return redirect(url_for('reset_password'))
-            
-        user = User.query.filter_by(email=email).first()
+
+        new_pwd = request.form.get('password') or ''
+        confirm_pwd = request.form.get('confirm_password') or ''
+        if new_pwd != confirm_pwd:
+            flash("Passwords do not match.", "error")
+            return redirect(url_for('reset_password'))
+        if not password_is_valid(new_pwd):
+            flash("Password must be 8+ characters and include uppercase, lowercase, and a number.", "error")
+            return redirect(url_for('reset_password'))
+
+        user = User.query.filter_by(email=session.get('reset_email')).first()
         if user:
             user.password = generate_password_hash(new_pwd)
-            user.otp = None  
+            user.otp = None
             db.session.commit()
-            
             session.pop('reset_email', None)
-            flash("પાસવર્ડ સફળતાપૂર્વક બદલાઈ ગયો છે! નવા પાસવર્ડથી લોગિન કરો.", "success")
+            session.pop('otp_expires', None)
+            session.pop('otp_verified', None)
+            session.pop('otp_attempts', None)
+            session.pop('otp_resend_at', None)
+            flash("Password changed successfully. Please log in.", "success")
             return redirect(url_for('login'))
-        
+
     return render_template('reset_password.html')
 
 @app.route('/register', methods=['GET', 'POST'])
 def register():
     if request.method == 'POST':
-        fullname = request.form.get('fullname')
-        email = request.form.get('email')
-        phone = request.form.get('phone')
-        password = request.form.get('password')
-        
-        user_exists = User.query.filter_by(email=email).first()
-        if user_exists:
+        if not validate_csrf_token():
+            flash("Your session expired. Please refresh and try again.", "error")
+            return redirect(url_for('register'))
+
+        fullname = (request.form.get('fullname') or '').strip()
+        email = (request.form.get('email') or '').strip().lower()
+        phone = (request.form.get('phone') or '').strip()
+        password = request.form.get('password') or ''
+        confirm_password = request.form.get('confirm_password') or ''
+
+        if len(fullname) < 2:
+            flash("Please enter your full name.", "error")
+            return redirect(url_for('register'))
+        if not re.fullmatch(r'[^@\s]+@[^@\s]+\.[^@\s]+', email):
+            flash("Please enter a valid email address.", "error")
+            return redirect(url_for('register'))
+        if not re.fullmatch(r'\d{10}', phone):
+            flash("Phone number must contain exactly 10 digits.", "error")
+            return redirect(url_for('register'))
+        if password != confirm_password:
+            flash("Passwords do not match.", "error")
+            return redirect(url_for('register'))
+        if not password_is_valid(password):
+            flash("Password must be 8+ characters and include uppercase, lowercase, and a number.", "error")
+            return redirect(url_for('register'))
+
+        if User.query.filter_by(email=email).first():
             flash("Email already registered!", "error")
             return redirect(url_for('register'))
-            
-        hashed_password = generate_password_hash(password)
-        new_user = User(fullname=fullname, email=email, phone=phone, password=hashed_password)
-        
+
+        new_user = User(fullname=fullname, email=email, phone=phone,
+                        password=generate_password_hash(password), is_admin=False)
         db.session.add(new_user)
         db.session.commit()
         send_new_user_alert_to_admin(fullname, email)
-
-        flash("Registration Successful! Please Login.", "success")
-        return redirect(url_for('login')) 
-        
+        flash("Registration successful! Please log in.", "success")
+        return redirect(url_for('login'))
     return render_template('register.html')
 
 # -------- ORDERS & CART --------
@@ -1696,61 +1851,73 @@ def online_order_history():
     return render_template('admin/online_orders.html', orders=user_orders)
 
 @app.route('/update_profile', methods=['POST'])
+@login_required
 def update_profile():
-    # જો સેશનમાં યુઝરની ID સાચવેલી હોય તો
-    if 'user_id' not in session:
+    if not validate_csrf_token():
+        flash("Your session expired. Please refresh and try again.", "error")
+        return redirect(url_for('my_account'))
+    user = db.session.get(User, session['user_id'])
+    if not user:
+        session.clear()
         return redirect(url_for('login'))
-    
-    # સીધી ID થી જ યુઝરને શોધી લો (કોઈ એરર નહીં આવે)
-    user = User.query.get(session['user_id'])
-    
-    if user:
-        # તમારા મોડેલ મુજબ જે ફિલ્ડ હોય તે અહીં અપડેટ કરો
-        # (દા.ત. જો યુઝરના નામ માટે 'fullname' કે જે નામ હોય તે અહીં લખવું)
-        user.email = request.form.get('email')
-        user.phone = request.form.get('mobile')
-        
-        new_password = request.form.get('password')
-        if new_password:
-            user.password = generate_password_hash(new_password)
-            
-        db.session.commit()
-        
+    fullname = (request.form.get('username') or user.fullname).strip()
+    email = (request.form.get('email') or user.email).strip().lower()
+    mobile = (request.form.get('mobile') or user.phone).strip()
+    new_password = request.form.get('password') or ''
+    if len(fullname) < 2:
+        flash("Please enter a valid name.", "error")
+        return redirect(url_for('my_account'))
+    if not re.fullmatch(r'[^@\s]+@[^@\s]+\.[^@\s]+', email):
+        flash("Please enter a valid email address.", "error")
+        return redirect(url_for('my_account'))
+    if not re.fullmatch(r'\d{10}', mobile):
+        flash("Phone number must contain exactly 10 digits.", "error")
+        return redirect(url_for('my_account'))
+    if email != user.email and User.query.filter_by(email=email).first():
+        flash("Email is already in use.", "error")
+        return redirect(url_for('my_account'))
+    if new_password and not password_is_valid(new_password):
+        flash("Password must be 8+ characters and include uppercase, lowercase, and a number.", "error")
+        return redirect(url_for('my_account'))
+    user.fullname = fullname
+    user.email = email
+    user.phone = mobile
+    if new_password:
+        user.password = generate_password_hash(new_password)
+    db.session.commit()
+    session['user'] = user.fullname
+    session['email'] = user.email
+    flash("Profile updated successfully.", "success")
     return redirect(url_for('my_account'))
 
-@app.route('/delete_user_order/<int:id>')
+@app.route('/delete_user_order/<int:id>', methods=['POST'])
+@login_required
 def delete_user_order(id):
-    if 'user' not in session and 'user_id' not in session:
-        return redirect(url_for('login'))
-    
-    # અહીં 'Order' ની જગ્યાએ તમારા મોડેલનું સાચું નામ લખો (દા.ત. Booking)
-    item_to_delete = Booking.query.get_or_404(id)
-    
+    if not validate_csrf_token():
+        flash("Invalid request.", "error")
+        return redirect(url_for('my_orders'))
+    user = db.session.get(User, session['user_id'])
+    if session.get('is_admin'):
+        item_to_delete = db.session.get(Booking, id)
+        if not item_to_delete:
+            return "Order not found.", 404
+    else:
+        if not user:
+            session.clear()
+            return redirect(url_for('login'))
+        item_to_delete = Booking.query.filter_by(id=id, name=user.fullname).first_or_404()
     db.session.delete(item_to_delete)
     db.session.commit()
-    
-    return redirect(url_for('my_account'))
+    return redirect(url_for('admin_orders') if session.get('is_admin') else url_for('my_orders'))
     
 @app.route('/my_account')
+@login_required
 def my_account():
-    if 'user' not in session and 'user_id' not in session:
-        return redirect(url_for('login'))
-    
-    # યુઝર શોધો (એરર વગર)
-    user = None
-    if 'user_id' in session:
-        user = User.query.get(session['user_id'])
-    
+    user = db.session.get(User, session['user_id'])
     if not user:
-        user = User.query.first() # જો સેશન મેચ ન થાય તો ડિફોલ્ટ યુઝર
-        
-    # ડેટાબેઝમાંથી તમામ બુકિંગ્સ અથવા ઓર્ડર્સ સીધા જ ફેચ કરો
-    # (જો Booking મોડેલ હોય તો)
-    try:
-        bookings = Booking.query.all() # હાલ પૂરતું બધા ઓર્ડર ચેક કરવા માટે .all() વાપરી શકો, અથવા user_id થી ફિલ્ટર કરો
-    except:
-        bookings = []
-
+        session.clear()
+        return redirect(url_for('login'))
+    bookings = Booking.query.filter_by(name=user.fullname).all()
     return render_template('my_account.html', user=user, bookings=bookings, user_messages=[])
 # ૧. ઓર્ડર મેનેજમેન્ટ પેજ માટેનો રૂટ
 @app.route('/admin/manage_orders')

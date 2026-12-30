@@ -27,7 +27,10 @@
         <a href="{{ url_for('manage_tables') }}">🍽️ Table Management</a>
         <a href="/">🏠 View Website</a>
         <br>
-        <a href="{{ url_for('logout') }}" style="border: 1px solid white; text-align: center;">Logout</a>
+        <form action="{{ url_for('logout') }}" method="POST" style="margin:0;">
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" style="width:100%;border:1px solid white;text-align:center;background:transparent;color:white;padding:10px;">Logout</button>
+        </form>
     </div>
 
     <!-- જો તમે ઉપાય ૨ વાપરતા હોવ તો ઉપરની લાઈન કાઢી નાખો અને સીધો pending_count વાપરો -->
